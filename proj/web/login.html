@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+</head>
+<body>
+<h1>Bank Login</h1>
+
+<form id="loginForm" method="post" action="/login" novalidate>
+  <p>
+    <label for="clientId">Client ID</label><br>
+    <input type="text" id="clientId" name="clientId" placeholder="ACC-XXXX">
+  </p>
+  <p>
+    <label for="password">Password / PIN</label><br>
+    <input type="password" id="password" name="password">
+  </p>
+  <p>
+    Role:
+    <label><input type="radio" name="role" id="roleClient" value="Client"> Client</label>
+    <label><input type="radio" name="role" id="roleAdmin" value="Administrator"> Administrator</label>
+  </p>
+  <button type="submit" id="loginBtn">Login</button>
+</form>
+
+<p id="error" style="color:red"></p>
+</body>
+</html>
