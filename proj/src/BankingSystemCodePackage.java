@@ -3,8 +3,6 @@
  * Designed for students to perform black-box, white-box, mutation, state-based, and integration testing.
  */
 
-package banking;
-
 import java.util.ArrayList;
 import java.util.List;
 
