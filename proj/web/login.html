@@ -7,14 +7,15 @@
 <body>
 <h1>Bank Login</h1>
 
-<form id="loginForm" method="post" action="/login" novalidate>
+<form id="loginForm" method="post" action="/login">
   <p>
     <label for="clientId">Client ID</label><br>
     <input type="text" id="clientId" name="clientId" placeholder="ACC-XXXX">
   </p>
   <p>
     <label for="password">Password / PIN</label><br>
-    <input type="password" id="password" name="password">
+    <input type="password" id="password" name="password" required pattern="[A-Za-z0-9]{4,8}"
+           title="Password must be 4 to 8 alphanumeric characters.">
   </p>
   <p>
     Role:
