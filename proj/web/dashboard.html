@@ -12,16 +12,17 @@
   <p>Client Name: <span id="clientName">{{clientName}}</span></p>
   <p>Account Number: <span id="accountNumber">{{accountNumber}}</span></p>
   <p>Balance: $<span id="balance">{{balance}}</span></p>
-  <p>Status: <b id="status" style="color:{{statusColor}}">{{status}}</b></p>
+  <p>Status: <b id="status">{{status}}</b></p>
 </fieldset>
 
 <form id="transactionForm" method="post" action="/transaction" novalidate>
+  <input type="hidden" name="accountNumber" value="{{accountNumber}}">
   <fieldset>
     <legend>Transactions</legend>
     <p>
       <label for="amount">Amount</label><br>
       <input type="text" id="amount" name="amount">
-      <span id="amountError" style="color:red">{{amountError}}</span>
+      <span id="amountError">{{amountError}}</span>
     </p>
     <button type="submit" id="depositBtn" name="action" value="deposit" {{depositDisabled}}>Deposit</button>
     <button type="submit" id="withdrawBtn" name="action" value="withdraw" {{withdrawDisabled}}>Withdraw</button>
