@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Client Dashboard</title>
+</head>
+<body>
+<h1>Client Dashboard</h1>
+
+<fieldset id="summary">
+  <legend>Account Summary</legend>
+  <p>Client Name: <span id="clientName">{{clientName}}</span></p>
+  <p>Account Number: <span id="accountNumber">{{accountNumber}}</span></p>
+  <p>Balance: $<span id="balance">{{balance}}</span></p>
+  <p>Status: <b id="status">{{status}}</b></p>
+</fieldset>
+
+<form id="transactionForm" method="post" action="/transaction" novalidate>
+  <input type="hidden" name="accountNumber" value="{{accountNumber}}">
+  <fieldset>
+    <legend>Transactions</legend>
+    <p>
+      <label for="amount">Amount</label><br>
+      <input type="text" id="amount" name="amount">
+      <span id="amountError">{{amountError}}</span>
+    </p>
+    <button type="submit" id="depositBtn" name="action" value="deposit" {{depositDisabled}}>Deposit</button>
+    <button type="submit" id="withdrawBtn" name="action" value="withdraw" {{withdrawDisabled}}>Withdraw</button>
+    <p>
+      <label for="targetAccount">Target Account Number</label><br>
+      <input type="text" id="targetAccount" name="targetAccount" placeholder="ACC-XXXX">
+      <button type="submit" id="transferBtn" name="action" value="transfer" {{transferDisabled}}>Transfer</button>
+    </p>
+  </fieldset>
+</form>
+
+<p id="notification">{{notification}}</p>
+<p><a href="login.html" id="logout">Logout</a></p>
+</body>
+</html>
