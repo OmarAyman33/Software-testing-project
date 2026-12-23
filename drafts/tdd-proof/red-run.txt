@@ -1,0 +1,123 @@
+# RED run - CreditScoreServiceTest against the stub (approve throws UnsupportedOperationException)
+$ javac -encoding UTF-8 -d F:\tmp\opencode\tdd-credit-score\red -cp "C:\Users\Adham\orca\workspaces\01-Note-Management\software-testing-project\proj\lib\junit-platform-console-standalone-1.11.4.jar" proj\src\CreditScoreService.java proj\src\CreditScoreServiceTest.java
+$ java -jar junit-platform-console-standalone-1.11.4.jar execute --class-path F:\tmp\opencode\tdd-credit-score\red --select-class CreditScoreServiceTest --details=summary --disable-ansi-colors
+
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+
+Failures (11):
+  JUnit Jupiter:CreditScoreServiceTest:T28 score above 850 throws the exact PDF message
+    MethodSource [className = 'CreditScoreServiceTest', methodName = 'scoreAboveMaxThrows', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <java.lang.UnsupportedOperationException>
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+       org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:67)
+       org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+       org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)
+       CreditScoreServiceTest.scoreAboveMaxThrows(CreditScoreServiceTest.java:71)
+       [...]
+     Caused by: java.lang.UnsupportedOperationException: RED: not implemented
+       CreditScoreService.approve(CreditScoreService.java:10)
+       CreditScoreServiceTest.lambda$scoreAboveMaxThrows$1(CreditScoreServiceTest.java:72)
+       org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:53)
+       [...]
+  JUnit Jupiter:CreditScoreServiceTest:T24 closed account is rejected even with a perfect score
+    MethodSource [className = 'CreditScoreServiceTest', methodName = 'closedAccountRejected', methodParameterTypes = '']
+    => java.lang.UnsupportedOperationException: RED: not implemented
+       CreditScoreService.approve(CreditScoreService.java:10)
+       CreditScoreServiceTest.closedAccountRejected(CreditScoreServiceTest.java:45)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+  JUnit Jupiter:CreditScoreServiceTest:T29 low-value boundary 500.00 is approved for any valid score
+    MethodSource [className = 'CreditScoreServiceTest', methodName = 'lowValueBoundaryApproved', methodParameterTypes = '']
+    => java.lang.UnsupportedOperationException: RED: not implemented
+       CreditScoreService.approve(CreditScoreService.java:10)
+       CreditScoreServiceTest.lowValueBoundaryApproved(CreditScoreServiceTest.java:20)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+  JUnit Jupiter:CreditScoreServiceTest:T30 high value 500.01 with score 599 is rejected
+    MethodSource [className = 'CreditScoreServiceTest', methodName = 'highValueLowScoreRejected', methodParameterTypes = '']
+    => java.lang.UnsupportedOperationException: RED: not implemented
+       CreditScoreService.approve(CreditScoreService.java:10)
+       CreditScoreServiceTest.highValueLowScoreRejected(CreditScoreServiceTest.java:27)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+  JUnit Jupiter:CreditScoreServiceTest:T33 minimum and maximum valid scores do not throw on low value
+    MethodSource [className = 'CreditScoreServiceTest', methodName = 'minAndMaxScoreBoundariesValid', methodParameterTypes = '']
+    => java.lang.UnsupportedOperationException: RED: not implemented
+       CreditScoreService.approve(CreditScoreService.java:10)
+       CreditScoreServiceTest.minAndMaxScoreBoundariesValid(CreditScoreServiceTest.java:79)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+  JUnit Jupiter:CreditScoreServiceTest:T32 high value with maximum score is approved
+    MethodSource [className = 'CreditScoreServiceTest', methodName = 'highValueMaxScoreApproved', methodParameterTypes = '']
+    => java.lang.UnsupportedOperationException: RED: not implemented
+       CreditScoreService.approve(CreditScoreService.java:10)
+       CreditScoreServiceTest.highValueMaxScoreApproved(CreditScoreServiceTest.java:39)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+  JUnit Jupiter:CreditScoreServiceTest:T24 verified + low value + minimum score is approved
+    MethodSource [className = 'CreditScoreServiceTest', methodName = 'verifiedLowValueMinScoreApproved', methodParameterTypes = '']
+    => java.lang.UnsupportedOperationException: RED: not implemented
+       CreditScoreService.approve(CreditScoreService.java:10)
+       CreditScoreServiceTest.verifiedLowValueMinScoreApproved(CreditScoreServiceTest.java:14)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+  JUnit Jupiter:CreditScoreServiceTest:T25 suspended account is rejected even with a perfect score
+    MethodSource [className = 'CreditScoreServiceTest', methodName = 'suspendedAccountRejected', methodParameterTypes = '']
+    => java.lang.UnsupportedOperationException: RED: not implemented
+       CreditScoreService.approve(CreditScoreService.java:10)
+       CreditScoreServiceTest.suspendedAccountRejected(CreditScoreServiceTest.java:51)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+  JUnit Jupiter:CreditScoreServiceTest:T31 high value with score 600 is approved
+    MethodSource [className = 'CreditScoreServiceTest', methodName = 'highValueThresholdScoreApproved', methodParameterTypes = '']
+    => java.lang.UnsupportedOperationException: RED: not implemented
+       CreditScoreService.approve(CreditScoreService.java:10)
+       CreditScoreServiceTest.highValueThresholdScoreApproved(CreditScoreServiceTest.java:33)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+  JUnit Jupiter:CreditScoreServiceTest:T26 state check runs before score validation
+    MethodSource [className = 'CreditScoreServiceTest', methodName = 'stateCheckBeforeRangeValidation', methodParameterTypes = '']
+    => java.lang.UnsupportedOperationException: RED: not implemented
+       CreditScoreService.approve(CreditScoreService.java:10)
+       CreditScoreServiceTest.stateCheckBeforeRangeValidation(CreditScoreServiceTest.java:57)
+       java.base/java.lang.reflect.Method.invoke(Method.java:569)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+       java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+  JUnit Jupiter:CreditScoreServiceTest:T27 score below 300 throws the exact PDF message
+    MethodSource [className = 'CreditScoreServiceTest', methodName = 'scoreBelowMinThrows', methodParameterTypes = '']
+    => org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <java.lang.UnsupportedOperationException>
+       org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+       org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:67)
+       org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+       org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3128)
+       CreditScoreServiceTest.scoreBelowMinThrows(CreditScoreServiceTest.java:63)
+       [...]
+     Caused by: java.lang.UnsupportedOperationException: RED: not implemented
+       CreditScoreService.approve(CreditScoreService.java:10)
+       CreditScoreServiceTest.lambda$scoreBelowMinThrows$0(CreditScoreServiceTest.java:64)
+       org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:53)
+       [...]
+
+Test run finished after 100 ms
+[         4 containers found      ]
+[         0 containers skipped    ]
+[         4 containers started    ]
+[         0 containers aborted    ]
+[         4 containers successful ]
+[         0 containers failed     ]
+[        12 tests found           ]
+[         0 tests skipped         ]
+[        12 tests started         ]
+[         0 tests aborted         ]
+[         1 tests successful      ]
+[        11 tests failed          ]
+

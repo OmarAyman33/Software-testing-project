@@ -1,0 +1,10 @@
+page title: TDD Proof Report - CreditScoreService
+console errors: 0
+page errors: 0
+total requests: 1
+  [request] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/TDD-PROOF-REPORT.html
+external (non-file) requests: 0
+failed requests: 0
+renders RED count: true
+renders GREEN count: true
+RESULT: PASS - 0 console errors, 0 external requests

@@ -1,0 +1,12 @@
+page title: TDD Submission Report - CreditScoreService
+console errors: 0
+page errors: 0
+images found: 4
+  [img] screenshots/red-terminal.png -> 2004x1638
+  [img] screenshots/green-terminal.png -> 2004x1130
+  [img] screenshots/regression-terminal.png -> 2004x1130
+  [img] screenshots/intellij-blocked.png -> 1400x1000
+missing images: 0
+external requests: 0
+failed requests: 0
+RESULT: PASS - 0 console errors, 0 missing images

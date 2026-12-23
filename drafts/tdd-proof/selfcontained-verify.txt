@@ -1,0 +1,13 @@
+page title: TDD Submission Report - CreditScoreService
+console errors: 0
+page errors: 0
+images found: 5
+  [img] data:image/png;base64,iVBORw0K... -> 1233x839
+  [img] data:image/png;base64,iVBORw0K... -> 1233x839
+  [img] data:image/png;base64,iVBORw0K... -> 1233x839
+  [img] data:image/png;base64,iVBORw0K... -> 1233x839
+  [img] data:image/png;base64,iVBORw0K... -> 1233x839
+missing images: 0
+external requests: 0
+failed requests: 0
+RESULT: PASS - 0 console errors, 0 missing images

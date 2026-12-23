@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TDD Proof Report - CreditScoreService</title>
+<style>
+  :root {
+    --red: #E63946;
+    --yellow: #F4C430;
+    --blue: #0057B8;
+    --ink: #111111;
+    --paper: #F5F1E8;
+    --green: #1E8E3E;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'PanthaRhy', 'Poppins', 'Futura', 'Century Gothic', 'Arial Black', Arial, sans-serif;
+  }
+
+  body { padding: 0 0 48px; }
+
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ---------- masthead ---------- */
+  .masthead {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 38px 0 30px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 10px solid var(--red);
+  }
+
+  .masthead .wrap { position: relative; z-index: 2; }
+
+  .kicker {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--ink);
+    font-weight: 900;
+    letter-spacing: 0.22em;
+    font-size: 12px;
+    padding: 6px 12px;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    font-size: clamp(38px, 7vw, 84px);
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    margin: 18px 0 10px;
+    font-weight: 900;
+  }
+
+  h1 .accent { color: var(--yellow); }
+
+  .sub {
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0;
+    color: #d9d4c7;
+  }
+
+  .shapes {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .shape { position: absolute; }
+  .circle {
+    width: 190px; height: 190px; border-radius: 50%;
+    background: var(--red);
+    right: 34px; top: -60px;
+  }
+  .square {
+    width: 120px; height: 120px;
+    background: var(--blue);
+    right: 210px; bottom: -48px;
+    transform: rotate(18deg);
+  }
+  .triangle {
+    width: 0; height: 0;
+    border-left: 70px solid transparent;
+    border-right: 70px solid transparent;
+    border-bottom: 120px solid var(--yellow);
+    right: 110px; top: 90px;
+    opacity: 0.9;
+  }
+
+  /* ---------- generic blocks ---------- */
+  section { margin-top: 52px; }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    border-bottom: 6px solid var(--ink);
+    padding-bottom: 10px;
+    margin-bottom: 26px;
+  }
+
+  .section-head h2 {
+    margin: 0;
+    font-size: clamp(22px, 3.4vw, 34px);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    font-weight: 900;
+  }
+
+  .section-head .no {
+    font-size: clamp(22px, 3.4vw, 34px);
+    font-weight: 900;
+    color: var(--red);
+  }
+
+  /* ---------- red / green cards ---------- */
+  .duo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 26px;
+  }
+
+  @media (max-width: 820px) {
+    .duo { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    border: 6px solid var(--ink);
+    background: #fffdf6;
+    padding: 26px 26px 22px;
+    position: relative;
+    box-shadow: 10px 10px 0 var(--ink);
+  }
+
+  .card.red { border-color: var(--red); box-shadow: 10px 10px 0 var(--red); }
+  .card.green { border-color: var(--green); box-shadow: 10px 10px 0 var(--green); }
+
+  .card .tag {
+    display: inline-block;
+    font-weight: 900;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 13px;
+    padding: 5px 10px;
+    color: #fff;
+  }
+
+  .red .tag { background: var(--red); }
+  .green .tag { background: var(--green); }
+
+  .verdict {
+    font-size: clamp(44px, 6vw, 66px);
+    font-weight: 900;
+    line-height: 1;
+    margin: 16px 0 4px;
+    letter-spacing: -0.03em;
+  }
+
+  .red .verdict { color: var(--red); }
+  .green .verdict { color: var(--green); }
+
+  .verdict small { font-size: 0.34em; letter-spacing: 0.08em; display: block; margin-top: 6px; }
+
+  .meter {
+    display: flex;
+    height: 20px;
+    margin: 16px 0 18px;
+    border: 3px solid var(--ink);
+  }
+  .meter span { display: block; height: 100%; }
+  .meter .fail { background: var(--red); }
+  .meter .pass { background: var(--green); }
+  .meter .ok { background: var(--green); }
+
+  .statline {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-top: 2px solid var(--ink);
+    padding-top: 8px;
+    margin-top: 8px;
+    font-weight: 700;
+  }
+
+  .testlist {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 0;
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 12.5px;
+    line-height: 1.55;
+  }
+
+  .testlist li { display: flex; gap: 9px; align-items: baseline; }
+
+  .dot {
+    flex: 0 0 auto;
+    width: 10px; height: 10px;
+    border: 2px solid var(--ink);
+    margin-top: 3px;
+  }
+  .dot.fail { background: var(--red); }
+  .dot.pass { background: var(--green); }
+
+  /* ---------- files ---------- */
+  .files {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+  }
+
+  .file {
+    border: 4px solid var(--ink);
+    background: #fffdf6;
+    padding: 16px 18px;
+  }
+
+  .file .path {
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    word-break: break-all;
+  }
+
+  .file .desc {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 8px;
+    color: #4a463d;
+  }
+
+  .file .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    margin-bottom: 9px;
+    background: var(--blue);
+    color: #fff;
+  }
+  .file .badge.artifact { background: var(--yellow); color: var(--ink); }
+
+  /* ---------- screenshot guide ---------- */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    counter-reset: step;
+  }
+
+  .step {
+    border: 5px solid var(--ink);
+    background: #fffdf6;
+    padding: 20px;
+    position: relative;
+  }
+
+  .step::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute;
+    top: -24px;
+    left: 16px;
+    width: 48px; height: 48px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 26px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+  }
+
+  .step h3 {
+    margin: 22px 0 8px;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .step p { margin: 0; font-size: 13.5px; line-height: 1.5; }
+
+  code {
+    font-family: Consolas, 'Courier New', monospace;
+    background: #e9e4d6;
+    padding: 1px 5px;
+    font-size: 0.92em;
+  }
+
+  /* ---------- raw output ---------- */
+  .outputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
+
+  @media (max-width: 820px) { .outputs { grid-template-columns: 1fr; } }
+
+  .output {
+    background: var(--ink);
+    color: #eae6da;
+    padding: 18px 20px;
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 12.5px;
+    line-height: 1.6;
+    border-left: 10px solid var(--red);
+    overflow-x: auto;
+  }
+
+  .output.green-out { border-left-color: var(--green); }
+
+  .output .title {
+    color: var(--yellow);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 700;
+    font-size: 11px;
+    margin-bottom: 10px;
+  }
+  .output.green-out .title { color: #7fe0a0; }
+
+  .output .ok { color: #7fe0a0; }
+  .output .bad { color: #ff8b8b; }
+
+  .note {
+    border: 3px solid var(--ink);
+    background: var(--yellow);
+    padding: 14px 18px;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 22px;
+    font-weight: 600;
+  }
+
+  footer {
+    margin-top: 56px;
+    border-top: 8px solid var(--ink);
+    padding-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    justify-content: space-between;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #4a463d;
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="shapes" aria-hidden="true">
+    <div class="shape circle"></div>
+    <div class="shape square"></div>
+    <div class="shape triangle"></div>
+  </div>
+  <div class="wrap">
+    <span class="kicker">TDD Proof Card &middot; Software Testing Project</span>
+    <h1>Credit Score<br><span class="accent">Red to Green</span></h1>
+    <p class="sub">CreditScoreService &middot; JUnit 5 &middot; isolated worktree &middot; 2026-12-23</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section aria-labelledby="cycle">
+    <div class="section-head">
+      <span class="no">01</span>
+      <h2 id="cycle">The cycle: Red then Green</h2>
+    </div>
+
+    <div class="duo">
+      <article class="card red">
+        <span class="tag">Red</span>
+        <div class="verdict">11<small>failed / 12 found</small></div>
+        <div class="meter" aria-hidden="true">
+          <span class="fail" style="width: 91.6%"></span>
+          <span class="pass" style="width: 8.4%"></span>
+        </div>
+        <p style="font-size:13px;line-height:1.5;margin:0 0 6px;">
+          The test class was written first against a stub whose
+          <code>approve</code> throws <code>UnsupportedOperationException("RED: not implemented")</code>.
+          Only the message-constant test can pass, because the stub already declares the constant.
+        </p>
+        <ul class="testlist">
+          <li><span class="dot fail"></span>verifiedLowValueMinScoreApproved</li>
+          <li><span class="dot fail"></span>lowValueBoundaryApproved</li>
+          <li><span class="dot fail"></span>highValueLowScoreRejected</li>
+          <li><span class="dot fail"></span>highValueThresholdScoreApproved</li>
+          <li><span class="dot fail"></span>highValueMaxScoreApproved</li>
+          <li><span class="dot fail"></span>closedAccountRejected</li>
+          <li><span class="dot fail"></span>suspendedAccountRejected</li>
+          <li><span class="dot fail"></span>stateCheckBeforeRangeValidation</li>
+          <li><span class="dot fail"></span>scoreBelowMinThrows</li>
+          <li><span class="dot fail"></span>scoreAboveMaxThrows</li>
+          <li><span class="dot fail"></span>minAndMaxScoreBoundariesValid</li>
+          <li><span class="dot pass"></span>highValueDenialMessageExact</li>
+        </ul>
+        <div class="statline"><span>1 successful</span><span>11 failed</span></div>
+      </article>
+
+      <article class="card green">
+        <span class="tag">Green</span>
+        <div class="verdict">12<small>passed / 12 found</small></div>
+        <div class="meter" aria-hidden="true">
+          <span class="ok" style="width: 100%"></span>
+        </div>
+        <p style="font-size:13px;line-height:1.5;margin:0 0 6px;">
+          The real implementation now runs the state guard first, then the
+          300&ndash;850 range guard with the exact PDF exception, then the
+          <code>&gt; 500</code> / <code>&ge; 600</code> high-value rule.
+        </p>
+        <ul class="testlist">
+          <li><span class="dot pass"></span>verifiedLowValueMinScoreApproved</li>
+          <li><span class="dot pass"></span>lowValueBoundaryApproved</li>
+          <li><span class="dot pass"></span>highValueLowScoreRejected</li>
+          <li><span class="dot pass"></span>highValueThresholdScoreApproved</li>
+          <li><span class="dot pass"></span>highValueMaxScoreApproved</li>
+          <li><span class="dot pass"></span>closedAccountRejected</li>
+          <li><span class="dot pass"></span>suspendedAccountRejected</li>
+          <li><span class="dot pass"></span>stateCheckBeforeRangeValidation</li>
+          <li><span class="dot pass"></span>scoreBelowMinThrows</li>
+          <li><span class="dot pass"></span>scoreAboveMaxThrows</li>
+          <li><span class="dot pass"></span>minAndMaxScoreBoundariesValid</li>
+          <li><span class="dot pass"></span>highValueDenialMessageExact</li>
+        </ul>
+        <div class="statline"><span>12 successful</span><span>0 failed</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="raw">
+    <div class="section-head">
+      <span class="no">02</span>
+      <h2 id="raw">Raw JUnit 5 summary (verbatim counts)</h2>
+    </div>
+
+    <div class="outputs">
+      <div class="output">
+        <div class="title">Red run &middot; drafts/tdd-proof/red-run.txt</div>
+        [ 12 tests found ]<br>
+        [ 12 tests started ]<br>
+        [ <span class="bad">1 tests successful</span> ]<br>
+        [ <span class="bad">11 tests failed</span> ]
+      </div>
+      <div class="output green-out">
+        <div class="title">Green run &middot; drafts/tdd-proof/green-run.txt</div>
+        [ 12 tests found ]<br>
+        [ 12 tests started ]<br>
+        [ <span class="ok">12 tests successful</span> ]<br>
+        [ <span class="ok">0 tests failed</span> ]
+      </div>
+    </div>
+
+    <div class="note">
+      Regression re-run after green: CreditScoreServiceTest + WhiteTests + State_testing
+      = 30 tests found, 30 successful, 0 failed (see drafts/tdd-proof/regression-run.txt).
+    </div>
+  </section>
+
+  <section aria-labelledby="files">
+    <div class="section-head">
+      <span class="no">03</span>
+      <h2 id="files">Exact files added</h2>
+    </div>
+
+    <div class="files">
+      <div class="file">
+        <span class="badge">source</span>
+        <div class="path">proj/src/CreditScoreServiceTest.java</div>
+        <div class="desc">12 JUnit 5 tests: state guard, range guard, high-value threshold, exact messages</div>
+      </div>
+      <div class="file">
+        <span class="badge">source</span>
+        <div class="path">proj/src/CreditScoreService.java</div>
+        <div class="desc">Stub first (Red), then the real implementation (Green) &middot; unchanged filename</div>
+      </div>
+      <div class="file">
+        <span class="badge artifact">proof</span>
+        <div class="path">drafts/tdd-proof/red-run.txt</div>
+        <div class="desc">Verbatim Red console output: 11 failed, 1 successful</div>
+      </div>
+      <div class="file">
+        <span class="badge artifact">proof</span>
+        <div class="path">drafts/tdd-proof/green-run.txt</div>
+        <div class="desc">Verbatim Green console output: 12 successful, 0 failed</div>
+      </div>
+      <div class="file">
+        <span class="badge artifact">proof</span>
+        <div class="path">drafts/tdd-proof/regression-run.txt</div>
+        <div class="desc">CreditScoreServiceTest + WhiteTests + State_testing: 30/30 pass</div>
+      </div>
+      <div class="file">
+        <span class="badge artifact">proof</span>
+        <div class="path">drafts/tdd-proof/html-verify.txt</div>
+        <div class="desc">Headless render check: 0 console errors, 0 external requests</div>
+      </div>
+      <div class="file">
+        <span class="badge artifact">proof</span>
+        <div class="path">drafts/tdd-proof/TDD-PROOF-REPORT.html</div>
+        <div class="desc">This standalone proof card &middot; zero external requests</div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="shots">
+    <div class="section-head">
+      <span class="no">04</span>
+      <h2 id="shots">Capture IntelliJ Red / Green screenshots (3 steps)</h2>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <h3>Run Red in IntelliJ</h3>
+        <p>Open the project, keep the stub version of <code>CreditScoreService.java</code>, right-click
+        <code>CreditScoreServiceTest</code> and choose <strong>Run</strong>. When the Run window shows
+        <strong>11 failed, 1 passed</strong>, screenshot it.</p>
+      </div>
+      <div class="step">
+        <h3>Run Green in IntelliJ</h3>
+        <p>Replace the stub with the implemented <code>CreditScoreService.java</code>, re-run the same
+        test class, and wait for <strong>12 passed, 0 failed</strong>. Screenshot the green Run window.</p>
+      </div>
+      <div class="step">
+        <h3>Store the evidence</h3>
+        <p>Save both images as <code>drafts/tdd-proof/red-intellij.png</code> and
+        <code>drafts/tdd-proof/green-intellij.png</code> so they sit next to the text proof files.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>CreditScoreService &middot; TDD proof</span>
+    <span>JUnit Platform Console Standalone 1.11.4</span>
+    <span>OpenJDK 17.0.20</span>
+    <span>Self-contained &middot; no external requests</span>
+  </footer>
+
+</main>
+
+</body>
+</html>

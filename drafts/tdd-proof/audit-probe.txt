@@ -1,0 +1,10 @@
+# G5 audit probes (live, compiled against the green classes)
+
+PROBE boundary 500.0 low score = true
+PROBE 500.01 score 599 = false
+PROBE closed + 999 score = false          (state guard runs before range validation)
+PROBE suspended + 299 score = false       (state guard runs before range validation)
+PROBE null status = true                 (RESIDUAL RISK: null status is unspecified by the PDF)
+PROBE 851 throws = Invalid credit score. Score must be between 300 and 850.
+
+Result: 5/6 probes match the specification; null status is a documented residual risk.

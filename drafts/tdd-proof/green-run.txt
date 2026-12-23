@@ -1,0 +1,21 @@
+# GREEN run - CreditScoreServiceTest against the real CreditScoreService implementation
+$ javac -encoding UTF-8 -d F:\tmp\opencode\tdd-credit-score\green -cp "C:\Users\Adham\orca\workspaces\01-Note-Management\software-testing-project\proj\lib\junit-platform-console-standalone-1.11.4.jar" proj\src\CreditScoreService.java proj\src\CreditScoreServiceTest.java
+$ java -jar junit-platform-console-standalone-1.11.4.jar execute --class-path F:\tmp\opencode\tdd-credit-score\green --select-class CreditScoreServiceTest --details=summary --disable-ansi-colors
+
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+
+Test run finished after 111 ms
+[         4 containers found      ]
+[         0 containers skipped    ]
+[         4 containers started    ]
+[         0 containers aborted    ]
+[         4 containers successful ]
+[         0 containers failed     ]
+[        12 tests found           ]
+[         0 tests skipped         ]
+[        12 tests started         ]
+[         0 tests aborted         ]
+[        12 tests successful      ]
+[         0 tests failed          ]
+

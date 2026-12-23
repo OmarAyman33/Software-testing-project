@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TDD Submission Report - CreditScoreService</title>
+<style>
+  :root {
+    --red: #E63946;
+    --yellow: #F4C430;
+    --blue: #0057B8;
+    --green: #1E8E3E;
+    --ink: #151515;
+    --muted: #5a564d;
+    --paper: #ffffff;
+    --soft: #f5f1e8;
+    --line: #d8d2c4;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { background: #e8e3d7; }
+
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font-family: 'PanthaRhy', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .sheet {
+    max-width: 900px;
+    margin: 32px auto;
+    padding: 56px 58px 64px;
+    background: var(--paper);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  }
+
+  /* ---------- cover ---------- */
+  .cover { border-bottom: 6px solid var(--ink); padding-bottom: 26px; margin-bottom: 34px; }
+
+  .cover .bars { display: flex; gap: 6px; margin-bottom: 22px; }
+  .cover .bars span { height: 10px; flex: 1; }
+  .cover .bars .b1 { background: var(--red); }
+  .cover .bars .b2 { background: var(--yellow); }
+  .cover .bars .b3 { background: var(--blue); }
+
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--muted);
+  }
+
+  h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.02;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    margin: 10px 0 14px;
+    font-weight: 900;
+  }
+
+  h1 .thin { color: var(--blue); }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 26px;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .meta b { color: var(--ink); }
+
+  /* ---------- headings ---------- */
+  h2 {
+    font-size: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin: 42px 0 14px;
+    padding-bottom: 7px;
+    border-bottom: 4px solid var(--ink);
+    font-weight: 900;
+  }
+
+  h2 .no { color: var(--red); margin-right: 10px; }
+
+  h3 {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 24px 0 8px;
+    font-weight: 800;
+  }
+
+  p { margin: 0 0 12px; }
+
+  ul, ol { margin: 0 0 14px; padding-left: 22px; }
+  li { margin-bottom: 5px; }
+
+  code, .mono {
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 0.9em;
+    background: var(--soft);
+    padding: 1px 5px;
+  }
+
+  pre {
+    background: var(--ink);
+    color: #e9e5d9;
+    padding: 14px 16px;
+    overflow-x: auto;
+    font-family: Consolas, 'Courier New', monospace;
+    font-size: 11.5px;
+    line-height: 1.5;
+    margin: 0 0 14px;
+  }
+
+  pre .c { color: #f4c430; }
+
+  /* ---------- tables ---------- */
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 18px; font-size: 12px; }
+  th, td { border: 1.5px solid var(--ink); padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: var(--ink); color: #fff; text-transform: uppercase; letter-spacing: 0.06em; font-size: 10.5px; }
+  tbody tr:nth-child(even) { background: var(--soft); }
+  td.mono, th.mono { font-family: Consolas, 'Courier New', monospace; }
+  .centered { text-align: center; }
+
+  /* ---------- figures ---------- */
+  figure { margin: 20px 0 26px; break-inside: avoid; page-break-inside: avoid; }
+  figure img { width: 100%; height: auto; display: block; border: 3px solid var(--ink); }
+  figcaption {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 8px;
+    line-height: 1.45;
+  }
+  figcaption b { color: var(--ink); text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* ---------- callouts ---------- */
+  .callout {
+    border-left: 8px solid var(--yellow);
+    background: #fff9e3;
+    padding: 12px 16px;
+    margin: 16px 0 20px;
+    font-size: 13px;
+    break-inside: avoid;
+  }
+
+  .callout.blue { border-left-color: var(--blue); background: #eef4fc; }
+  .callout.red { border-left-color: var(--red); background: #fdeff0; }
+  .callout.green { border-left-color: var(--green); background: #edf8f0; }
+
+  .pill {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--ink);
+    padding: 2px 8px;
+    vertical-align: middle;
+  }
+  .pill.red { background: var(--red); }
+  .pill.green { background: var(--green); }
+  .pill.blue { background: var(--blue); }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
+
+  .stat {
+    border: 3px solid var(--ink);
+    padding: 14px 16px;
+  }
+  .stat.red { border-color: var(--red); }
+  .stat.green { border-color: var(--green); }
+  .stat .n { font-size: 30px; font-weight: 900; line-height: 1; }
+  .stat.red .n { color: var(--red); }
+  .stat.green .n { color: var(--green); }
+  .stat .l { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 700; margin-top: 5px; }
+
+  footer {
+    margin-top: 48px;
+    border-top: 6px solid var(--ink);
+    padding-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 20px;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  /* ---------- print ---------- */
+  @page { size: A4; margin: 14mm 13mm; }
+
+  @media print {
+    html { background: none; }
+    body { font-size: 11.5px; }
+    .sheet { box-shadow: none; margin: 0; padding: 0; max-width: none; }
+    h2 { break-after: avoid; page-break-after: avoid; }
+    h3 { break-after: avoid; page-break-after: avoid; }
+    table, figure, .callout, .stat { break-inside: avoid; page-break-inside: avoid; }
+    .no-print { display: none !important; }
+    a { color: inherit; text-decoration: none; }
+    pre { white-space: pre-wrap; word-break: break-word; }
+  }
+</style>
+</head>
+<body>
+
+<main class="sheet">
+
+  <!-- ============ COVER ============ -->
+  <header class="cover">
+    <div class="bars" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+    <div class="eyebrow">Software Testing Term Project &middot; TDD Deliverable</div>
+    <h1>TDD Submission<br><span class="thin">CreditScoreService</span></h1>
+    <div class="meta">
+      <span>Date <b>2026-12-23</b></span>
+      <span>Branch <b>Adham7843/tdd-credit-score-impl</b></span>
+      <span>Stack <b>Java 17 &middot; JUnit 5</b></span>
+      <span>Result <b>12/12 Green &middot; 30/30 Regression</b></span>
+    </div>
+  </header>
+
+  <!-- ============ 1 SUMMARY ============ -->
+  <section>
+    <h2><span class="no">01</span>Summary</h2>
+    <p>
+      This submission documents a complete Test-Driven Development cycle for the
+      <code>CreditScoreService</code> feature of the banking project. The JUnit 5 test class was
+      written <em>before</em> the production code: against a stub it produced a genuine Red run
+      (11 failed, 1 passed), and against the finished implementation it produced a Green run
+      (12 passed, 0 failed). Existing white-box and state-transition tests were then re-run to prove
+      the new code introduced no regressions (30 passed, 0 failed).
+    </p>
+    <div class="two-col">
+      <div class="stat red">
+        <div class="n">11 / 12</div>
+        <div class="l">Red phase &middot; failed against the stub</div>
+      </div>
+      <div class="stat green">
+        <div class="n">12 / 12</div>
+        <div class="l">Green phase &middot; passed with the implementation</div>
+      </div>
+    </div>
+    <div class="callout green" style="margin-top:18px;">
+      <b>Regression:</b> <code>CreditScoreServiceTest</code> + <code>WhiteTests</code> +
+      <code>State_testing</code> = <b>30 tests found, 30 successful, 0 failed.</b>
+    </div>
+  </section>
+
+  <!-- ============ 2 TDD ============ -->
+  <section>
+    <h2><span class="no">02</span>What TDD is</h2>
+    <p>
+      Test-Driven Development is a short, repeating loop that keeps design and verification in the
+      same motion. Each lap adds exactly one behaviour and never leaves the suite broken.
+    </p>
+    <ol>
+      <li><b>Red</b> &mdash; write one failing test that states the next behaviour, before any code exists. Run it and watch it fail for the expected reason.</li>
+      <li><b>Green</b> &mdash; write the minimum production code that makes that one test pass. Do not add behaviour nobody asked for yet.</li>
+      <li><b>Refactor</b> &mdash; clean up the code while every test stays green, then repeat with the next behaviour.</li>
+    </ol>
+    <div class="callout blue">
+      <b>Why it matters here:</b> the test list is the specification. The Red run proves each test can
+      actually fail, so a later Green run means something. The Refactor step then changes structure
+      without changing behaviour because the suite is the safety net.
+    </div>
+  </section>
+
+  <!-- ============ 3 CONTRACT ============ -->
+  <section>
+    <h2><span class="no">03</span>The CreditScoreService contract</h2>
+    <p>
+      The service exposes one decision method and two public message constants:
+    </p>
+    <pre><span class="c">// decision</span>
+public static boolean approve(int creditScore, double amount, String accountStatus)
+
+<span class="c">// exact messages required by the project PDF</span>
+INVALID_SCORE     = "Invalid credit score. Score must be between 300 and 850."
+HIGH_VALUE_DENIED = "Transaction denied: Credit score below 600 threshold for high-value requests."</pre>
+
+    <h3>Rules, in evaluation order</h3>
+    <table>
+      <thead>
+        <tr><th style="width:8%">#</th><th style="width:30%">Rule</th><th>Behaviour</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="centered"><b>1</b></td>
+          <td><b>State guard first</b></td>
+          <td>If the account is <code>"Closed"</code> or <code>"Suspended"</code>, return <code>false</code> immediately &mdash; even when the score is out of range, no exception is thrown.</td>
+        </tr>
+        <tr>
+          <td class="centered"><b>2</b></td>
+          <td><b>Score range</b></td>
+          <td>A valid score is an integer in <b>300&ndash;850</b> inclusive. Anything outside throws <code>IllegalArgumentException</code> carrying <code>INVALID_SCORE</code>.</td>
+        </tr>
+        <tr>
+          <td class="centered"><b>3</b></td>
+          <td><b>High-value threshold</b></td>
+          <td>For <code>amount &gt; 500.00</code>, the request is approved only when <code>creditScore &ge; 600</code>; otherwise it is denied with <code>false</code>.</td>
+        </tr>
+        <tr>
+          <td class="centered"><b>4</b></td>
+          <td><b>Low value</b></td>
+          <td>For <code>amount &le; 500.00</code>, any valid score is approved on an operational account.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Boundary decisions</h3>
+    <ul>
+      <li><b>500.00</b> is low value; <b>500.01</b> is high value.</li>
+      <li><b>600</b> is sufficient for a high-value request; <b>599</b> is not.</li>
+      <li><b>300</b> and <b>850</b> are valid; <b>299</b> and <b>851</b> throw.</li>
+      <li>Status strings are matched exactly and case-sensitively: <code>"Verified"</code>, <code>"Suspended"</code>, <code>"Closed"</code>.</li>
+    </ul>
+  </section>
+
+  <!-- ============ 4 TEST CASES ============ -->
+  <section>
+    <h2><span class="no">04</span>The 12 test cases</h2>
+    <p>
+      Every row below is one JUnit test in <code>CreditScoreServiceTest</code>. The T-numbers follow
+      the project test list.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:4%">#</th>
+          <th style="width:26%">Test method</th>
+          <th style="width:6%">T</th>
+          <th style="width:36%">Input</th>
+          <th style="width:28%">Expected</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="centered">1</td><td class="mono">verifiedLowValueMinScoreApproved</td><td class="centered">T24</td><td class="mono">approve(300, 100.0, "Verified")</td><td><code>true</code></td></tr>
+        <tr><td class="centered">2</td><td class="mono">lowValueBoundaryApproved</td><td class="centered">T29</td><td class="mono">approve(300, 500.0, "Verified")<br>approve(850, 500.0, "Verified")</td><td><code>true</code> for both</td></tr>
+        <tr><td class="centered">3</td><td class="mono">highValueLowScoreRejected</td><td class="centered">T30</td><td class="mono">approve(599, 500.01, "Verified")</td><td><code>false</code></td></tr>
+        <tr><td class="centered">4</td><td class="mono">highValueThresholdScoreApproved</td><td class="centered">T31</td><td class="mono">approve(600, 500.01, "Verified")</td><td><code>true</code></td></tr>
+        <tr><td class="centered">5</td><td class="mono">highValueMaxScoreApproved</td><td class="centered">T32</td><td class="mono">approve(850, 1000.0, "Verified")</td><td><code>true</code></td></tr>
+        <tr><td class="centered">6</td><td class="mono">closedAccountRejected</td><td class="centered">T24</td><td class="mono">approve(850, 100.0, "Closed")</td><td><code>false</code></td></tr>
+        <tr><td class="centered">7</td><td class="mono">suspendedAccountRejected</td><td class="centered">T25</td><td class="mono">approve(850, 100.0, "Suspended")</td><td><code>false</code></td></tr>
+        <tr><td class="centered">8</td><td class="mono">stateCheckBeforeRangeValidation</td><td class="centered">T26</td><td class="mono">approve(999, 100.0, "Closed")</td><td><code>false</code>, no exception</td></tr>
+        <tr><td class="centered">9</td><td class="mono">scoreBelowMinThrows</td><td class="centered">T27</td><td class="mono">approve(299, 100.0, "Verified")</td><td><code>IllegalArgumentException</code>: <code>INVALID_SCORE</code></td></tr>
+        <tr><td class="centered">10</td><td class="mono">scoreAboveMaxThrows</td><td class="centered">T28</td><td class="mono">approve(851, 100.0, "Verified")</td><td><code>IllegalArgumentException</code>: <code>INVALID_SCORE</code></td></tr>
+        <tr><td class="centered">11</td><td class="mono">minAndMaxScoreBoundariesValid</td><td class="centered">T33</td><td class="mono">approve(300, 500.0, "Verified")<br>approve(850, 500.0, "Verified")</td><td><code>true</code> for both</td></tr>
+        <tr><td class="centered">12</td><td class="mono">highValueDenialMessageExact</td><td class="centered">&mdash;</td><td class="mono">CreditScoreService.HIGH_VALUE_DENIED</td><td>equals the exact PDF sentence</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ 5 RED GREEN ============ -->
+  <section>
+    <h2><span class="no">05</span>Red vs Green evidence</h2>
+
+    <h3>Red <span class="pill red">stub</span></h3>
+    <p>
+      The stub declared the two constants but its <code>approve</code> threw
+      <code>UnsupportedOperationException("RED: not implemented")</code>. Every behavioural test
+      therefore failed for the same honest reason, and only the constant test passed.
+    </p>
+    <figure>
+      <img src="screenshots/red-terminal.png" alt="RED JUnit run: 12 tests found, 1 successful, 11 failed">
+      <figcaption><b>Figure 1 &middot; Red run.</b> Verbatim JUnit 5 summary view of the stub run (stack traces elided in the image; the full log is <code>drafts/tdd-proof/red-run.txt</code>). 12 tests found, 1 successful, 11 failed.</figcaption>
+    </figure>
+
+    <h3>Green <span class="pill green">implementation</span></h3>
+    <p>
+      The real implementation applies the state guard, then the range guard, then the high-value
+      rule. All twelve tests pass with no change to the tests themselves.
+    </p>
+    <figure>
+      <img src="screenshots/green-terminal.png" alt="GREEN JUnit run: 12 tests found, 12 successful, 0 failed">
+      <figcaption><b>Figure 2 &middot; Green run.</b> Verbatim JUnit 5 output for <code>CreditScoreServiceTest</code> against the real implementation: 12 tests found, 12 successful, 0 failed.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ 6 REGRESSION ============ -->
+  <section>
+    <h2><span class="no">06</span>Regression verification</h2>
+    <p>
+      A Green run is not the finish line. After the implementation passed, the pre-existing
+      white-box tests and the state-transition tests were re-run together with the new suite to
+      check that nothing else broke.
+    </p>
+    <figure>
+      <img src="screenshots/regression-terminal.png" alt="Regression JUnit run: 30 tests found, 30 successful, 0 failed">
+      <figcaption><b>Figure 3 &middot; Regression run.</b> <code>CreditScoreServiceTest</code> + <code>WhiteTests</code> + <code>State_testing</code>: 30 tests found, 30 successful, 0 failed.</figcaption>
+    </figure>
+    <div class="callout">
+      <b>Result:</b> 0 regressions. The 12 new tests coexist with the 18 existing tests (11 white-box + 7 state-transition).
+    </div>
+  </section>
+
+  <!-- ============ 7 CAPTURE METHOD ============ -->
+  <section>
+    <h2><span class="no">07</span>How the evidence was captured</h2>
+    <p>
+      The task asked for real IntelliJ screenshots. IntelliJ IDEA 2026.2.4 is installed on this
+      machine and was launched through <code>orca computer launch-app</code>, but it opened an
+      unrelated project behind an <b>&ldquo;Your Ultimate trial has ended&rdquo;</b> dialog and exposed its only window as
+      <em>disabled</em>. It could not be driven to import this worktree and run the tests, so the
+      attempt was stopped rather than faked.
+    </p>
+    <figure>
+      <img src="screenshots/intellij-blocked.png" alt="IntelliJ IDEA window showing an expired trial dialog and a disabled window">
+      <figcaption><b>Figure 4 &middot; IntelliJ attempt.</b> Captured window state: expired-trial dialog, window disabled, unrelated project open. No test run was possible in the IDE.</figcaption>
+    </figure>
+    <p>
+      Because the IDE could not be driven cleanly, the Red / Green / Regression proof images are
+      real rendered terminal views of the <b>verbatim JUnit console output</b> stored in
+      <code>drafts/tdd-proof/*-run.txt</code>. They were rendered as HTML and captured with headless
+      Chrome (Playwright) at 2&times; scale &mdash; the text was not edited or retyped. Nothing was pushed to GitHub.
+    </p>
+    <div class="callout blue">
+      <b>Honesty note:</b> these are not IntelliJ screenshots. They are faithful captures of the actual
+      command output, and the raw text files remain alongside them so any claim can be re-checked.
+    </div>
+    <p>
+      This report was rendered headlessly before submission and checked for broken images and console
+      errors: 4 images loaded, 0 missing, 0 console errors, 0 external requests
+      (<code>drafts/tdd-proof/report-verify.txt</code>).
+    </p>
+  </section>
+
+  <!-- ============ 8 REPRODUCE ============ -->
+  <section>
+    <h2><span class="no">08</span>Reproduce the runs</h2>
+    <p>From the worktree root, with <code>junit-platform-console-standalone-1.11.4.jar</code> available:</p>
+    <pre><span class="c"># CreditScoreServiceTest only</span>
+javac -encoding UTF-8 -d out -cp "$JUNIT" proj/src/CreditScoreService.java proj/src/CreditScoreServiceTest.java
+java -jar "$JUNIT" execute --class-path out --select-class CreditScoreServiceTest --details=summary --disable-ansi-colors
+
+<span class="c"># regression: new suite + existing WhiteTests + State_testing</span>
+javac -encoding UTF-8 -d out -cp "$JUNIT" proj/src/BankingSystemCodePackage.java proj/src/WhiteTests.java proj/src/State_testing.java proj/src/CreditScoreService.java proj/src/CreditScoreServiceTest.java
+java -jar "$JUNIT" execute --class-path out --select-class WhiteTests --select-class State_testing --select-class CreditScoreServiceTest --details=summary --disable-ansi-colors</pre>
+    <p>
+      To reproduce the Red phase, temporarily replace <code>CreditScoreService.approve</code> with
+      <code>throw new UnsupportedOperationException("RED: not implemented");</code>, run the first
+      command, then restore the implementation.
+    </p>
+  </section>
+
+  <!-- ============ 9 ARTIFACTS ============ -->
+  <section>
+    <h2><span class="no">09</span>Artifact inventory</h2>
+    <table>
+      <thead><tr><th style="width:44%">Path</th><th>Contents</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">proj/src/CreditScoreServiceTest.java</td><td>12 JUnit 5 tests (the specification)</td></tr>
+        <tr><td class="mono">proj/src/CreditScoreService.java</td><td>Final Green implementation (stub was used only for Red)</td></tr>
+        <tr><td class="mono">drafts/tdd-proof/red-run.txt</td><td>Verbatim Red console output</td></tr>
+        <tr><td class="mono">drafts/tdd-proof/green-run.txt</td><td>Verbatim Green console output</td></tr>
+        <tr><td class="mono">drafts/tdd-proof/regression-run.txt</td><td>Verbatim regression console output</td></tr>
+        <tr><td class="mono">drafts/tdd-proof/final-verify.txt</td><td>Final re-verification after restoring the Green implementation: 12/12 and 30/30</td></tr>
+        <tr><td class="mono">drafts/tdd-proof/report-verify.txt</td><td>Headless render check of this report: 0 console errors, 0 missing images</td></tr>
+        <tr><td class="mono">drafts/tdd-proof/audit-probe.txt</td><td>Live edge-case probes from the adversarial audit</td></tr>
+        <tr><td class="mono">drafts/tdd-proof/screenshots/</td><td>red-terminal.png, green-terminal.png, regression-terminal.png, intellij-blocked.png</td></tr>
+        <tr><td class="mono">drafts/tdd-proof/TDD-PROOF-REPORT.html</td><td>Short Bauhaus proof card</td></tr>
+        <tr><td class="mono">drafts/tdd-proof/TDD-SUBMISSION-REPORT.html</td><td>This print-ready submission report</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    <span>TDD Submission Report &middot; CreditScoreService</span>
+    <span>Java 17 &middot; JUnit 5 &middot; 2026-12-23</span>
+    <span>No changes pushed to GitHub</span>
+  </footer>
+
+</main>
+
+</body>
+</html>
