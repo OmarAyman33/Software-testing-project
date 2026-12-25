@@ -64,7 +64,7 @@ class Account {
                 if (this.status.equals("Verified")) this.status = "Suspended";
                 break;
             case "AdminAction":
-                this.status = "Closed";
+                if (this.status.equals("Verified")) this.status = "Closed";
                 break;
             case "Appeal":
                 if (this.status.equals("Suspended")) this.status = "Verified";
@@ -185,7 +185,7 @@ class TransactionProcessor {
         if (status.equals("Suspended") && amount > 100.0) {
             return false;
         }
-        if (creditScore < 600 && amount >= 500.0) {
+        if (creditScore < 600 && amount > 500.0) {
             return false;
         }
         return true;

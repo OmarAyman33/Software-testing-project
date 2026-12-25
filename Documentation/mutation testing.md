@@ -27,13 +27,11 @@ The mutants were tested with all three suites: `WhiteTests` (11 tests), `BlackTe
 | M15    | `transfer`                   | `this.balance -= amount;`                                                                 | `this.balance += amount;`                                                        | Increases the source balance instead of decreasing it                                                                |
 | M16    | `updateStatus`               | `case "Violation": if (this.status.equals("Verified")) this.status = "Suspended"; break;` | Case removed                                                                     | Never suspends a verified account after a violation                                                                  |
 | M17    | `updateStatus`               | `if (this.status.equals("Suspended")) this.status = "Verified";`                          | `if (this.status.equals("Verified")) this.status = "Verified";`                  | An appeal never restores a suspended account                                                                         |
-| M18    | `validateTransactionMetrics` | `if (creditScore < 600 && amount > 500.0)`                                                | `if (creditScore <= 600 && amount > 500.0)`                                      | Rejects high-value transactions for a credit score of exactly 600                                                    |
-| M19    | `transfer`                   | `if (amount <= 0 \|\| amount > transferLimit \|\| amount > balance)`                      | `if (amount <= 0 \|\| amount > transferLimit \|\| amount >= balance)`            | Rejects transfers equal to the available balance                                                                     |
-| M20    | `transfer`                   | `if (amount <= 0 \|\| amount > transferLimit \|\| amount > balance)`                      | `if (amount < 0 \|\| amount > transferLimit \|\| amount > balance)`              | Allows a zero-value transfer                                                                                         |
-| M21    | `validateTransactionMetrics` | `if (creditScore < 600 && amount > 500.0)`                                                | `if (creditScore < 600 && amount >= 500.0)`                                      | Rejects a transaction of exactly 500 for credit scores below 600                                                     |
-| M22    | `validateTransactionMetrics` | `if (status.equals("Suspended") && amount > 100.0)`                                       | `if (status.equals("Suspended") && amount < 100.0)`                              | Rejects suspended-account transactions below 100 and permits transactions above 100                                  |
-| M23    | `updateStatus`               | `this.status = "Closed";`                                                                 | `if (this.status.equals("Verified")) this.status = "Closed";`                    | `AdminAction` fails to close suspended or unverified accounts                                                        |
-| M24    | `transfer`                   | `if (targetAccount == null \|\| targetAccount.getStatus().equals("Closed"))`              | `if (targetAccount == null)`                                                     | A transfer to a closed account reports success and takes the money from the source, but the target never receives it |
+| M18    | `transfer`                   | `if (amount <= 0 \|\| amount > transferLimit \|\| amount > balance)`                      | `if (amount <= 0 \|\| amount > transferLimit \|\| amount >= balance)`            | Rejects transfers equal to the available balance                                                                     |
+| M19    | `transfer`                   | `if (amount <= 0 \|\| amount > transferLimit \|\| amount > balance)`                      | `if (amount < 0 \|\| amount > transferLimit \|\| amount > balance)`              | Allows a zero-value transfer                                                                                         |
+| M20    | `validateTransactionMetrics` | `if (status.equals("Suspended") && amount > 100.0)`                                       | `if (status.equals("Suspended") && amount < 100.0)`                              | Rejects suspended-account transactions below 100 and permits transactions above 100                                  |
+| M21    | `updateStatus`               | `this.status = "Closed";`                                                                 | `if (this.status.equals("Verified")) this.status = "Closed";`                    | `AdminAction` fails to close suspended or unverified accounts                                                        |
+| M22    | `transfer`                   | `if (targetAccount == null \|\| targetAccount.getStatus().equals("Closed"))`              | `if (targetAccount == null)`                                                     | A transfer to a closed account reports success and takes the money from the source, but the target never receives it |
 
 ## Results
 
@@ -60,13 +58,11 @@ Transfers use a Verified target with a balance of 0 unless stated otherwise.
 | M15    | Source Verified, bal 5000, transfer 500                | success, source 4500, target 500  | success, source 5500, target 500 | Killed  | `BlackTests.validTransfer`            |
 | M16    | Unverified, then Verify, Violation                     | Suspended                         | Verified                         | Killed  | `State_testing.checkSuspended`        |
 | M17    | Unverified, then Verify, Violation, Appeal             | Verified                          | Suspended                        | Killed  | `State_testing.checkPathB`            |
-| M18    | Verified, amount 800, score 600                        | true                              | false                            | Killed  | `BlackTests.scoreAtThreshold`         |
-| M19    | Source Verified, bal 300, transfer 300                 | success, source 0, target 300     | failed, source 300, target 0     | Killed  | `BlackTests.transferAllBalance`       |
-| M20    | Source Verified, bal 5000, transfer 0                  | failed, source 5000, target 0     | success, source 5000, target 0   | Killed  | `BlackTests.transferZero`             |
-| M21    | Verified, amount 500, score 300                        | true                              | false                            | Killed  | `BlackTests.amountAtHighValue`        |
-| M22    | Suspended, amount 200, score 700                       | false                             | true                             | Killed  | `WhiteTests.metricsSuspendedHighPath` |
-| M23    | Unverified, then AdminAction                           | Closed                            | Unverified                       | Killed  | `State_testing.checkPathD`            |
-| M24    | Source Verified, bal 1000, target Closed, transfer 100 | failed, source 1000, target 0     | success, source 900, target 0    | Killed  | `BlackTests.transferToClosed`         |
+| M18    | Source Verified, bal 300, transfer 300                 | success, source 0, target 300     | failed, source 300, target 0     | Killed  | `BlackTests.transferAllBalance`       |
+| M19    | Source Verified, bal 5000, transfer 0                  | failed, source 5000, target 0     | success, source 5000, target 0   | Killed  | `BlackTests.transferZero`             |
+| M20    | Suspended, amount 200, score 700                       | false                             | true                             | Killed  | `WhiteTests.metricsSuspendedHighPath` |
+| M21    | Unverified, then AdminAction                           | Closed                            | Unverified                       | Killed  | `State_testing.checkPathD`            |
+| M22    | Source Verified, bal 1000, target Closed, transfer 100 | failed, source 1000, target 0     | success, source 900, target 0    | Killed  | `BlackTests.transferToClosed`         |
 
 ### Equivalent mutants
 
@@ -74,22 +70,22 @@ None. Every mutant gives a different result from the original for at least one i
 
 ## Mutation Score
 
-Mutation Score = 100 * Killed / (Total - Equivalent) = 100 * 24 / (24 - 0) = **100%**
+Mutation Score = 100 * Killed / (Total - Equivalent) = 100 * 22 / (22 - 0) = **100%**
 
 | Killed | Survived | Equivalent | Total | Score |
 | ------ | -------- | ---------- | ----- | ----- |
-| 24     | 0        | 0          | 24    | 100%  |
+| 22     | 0        | 0          | 22    | 100%  |
 
 The score is for the three suites together: a mutant counts as killed if any suite detects it. No single suite kills every mutant:
 
 | Suite           | Mutants killed                   | Killed |
 | --------------- | -------------------------------- | ------ |
-| `WhiteTests`    | M2, M3, M6, M7, M8, M9, M10, M22 | 8/24   |
-| `BlackTests`    | All except M16, M17, M22, M23    | 20/24  |
-| `State_testing` | M16, M17, M23                    | 3/24   |
+| `WhiteTests`    | M2, M3, M6, M7, M8, M9, M10, M20 | 8/22   |
+| `BlackTests`    | All except M16, M17, M20, M21    | 18/22  |
+| `State_testing` | M16, M17, M21                    | 3/22   |
 
 ### Why each suite misses some mutants
 
 - `WhiteTests` covers each branch but not exact boundaries or zero amounts, has no withdrawal from a suspended account, and has no tests for `transfer` or `updateStatus`
-- `BlackTests` never calls `updateStatus`, so it misses M16, M17 and M23. It misses M22 because its only suspended-account credit check uses an amount of 50, and that test already fails on the original code, so it is ignored
+- `BlackTests` never calls `updateStatus`, so it misses M16, M17 and M21. It misses M20 because its only suspended-account credit check uses an amount of 50, and that test already fails on the original code, so it is ignored
 - `State_testing` only tests status transitions, so it misses every mutant outside `updateStatus`

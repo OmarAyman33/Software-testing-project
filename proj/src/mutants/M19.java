@@ -43,7 +43,7 @@ class Account {
         if (status.equals("Closed") || status.equals("Suspended")) {
             return false;
         }
-        if (amount <= 0 || amount > transferLimit || amount >= balance) {
+        if (amount < 0 || amount > transferLimit || amount > balance) {
             return false;
         }
         if (targetAccount == null || targetAccount.getStatus().equals("Closed")) {

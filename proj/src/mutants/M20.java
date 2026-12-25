@@ -43,7 +43,7 @@ class Account {
         if (status.equals("Closed") || status.equals("Suspended")) {
             return false;
         }
-        if (amount < 0 || amount > transferLimit || amount > balance) {
+        if (amount <= 0 || amount > transferLimit || amount > balance) {
             return false;
         }
         if (targetAccount == null || targetAccount.getStatus().equals("Closed")) {
@@ -182,7 +182,7 @@ class TransactionProcessor {
         if (amount <= 0) {
             return false;
         }
-        if (status.equals("Suspended") && amount > 100.0) {
+        if (status.equals("Suspended") && amount < 100.0) {
             return false;
         }
         if (creditScore < 600 && amount > 500.0) {
