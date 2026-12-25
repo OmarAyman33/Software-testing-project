@@ -16,25 +16,6 @@
 | U12 | Admins can only run valid state transitions, illegal ones are blocked by the UI or backend                                            |
 | U13 | Clicking an action instantly updates the status in the table, and actions appear in the audit log                                     |
 
-> Note on U10: the code outputs $1000.0 instead of $1,000.00, so the test accepts that output, same as in the black box tests.
-
-> Note on U2: the PIN is validated by the browser only, so the browser's own message is shown instead of the spec's wording. The tests check that login is prevented (the page stays on Login).
-
-> Note on ui4: the spec doesn't define a message for an account that doesn't exist, _"Account not found."_ is our own.
-
-## Setup
-
-- Selenium WebDriver 4 with Chrome and JUnit 5, in `proj/src/UiTests.java`
-- `WebServer` is started once on `http://localhost:8080`, and every test opens a new Chrome window and closes it after
-- All tests share the same accounts, so balances are compared before and after instead of to fixed values, and ui22 puts ACC-1001 back to Verified at the end
-
-| Account  | Owner      | Starting balance | Status     |
-| -------- | ---------- | ---------------- | ---------- |
-| ACC-1001 | John Doe   | 1000             | Verified   |
-| ACC-1002 | Jane Smith | 500              | Suspended  |
-| ACC-1003 | Ali Hassan | 250              | Closed     |
-| ACC-1004 | Sara Adel  | 0                | Unverified |
-
 ## UI Test Cases
 
 ### Login page
