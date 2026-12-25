@@ -1,10 +1,10 @@
 ## Test Suite
 
-The mutants were tested with all three suites: `WhiteTests` (11 tests), `BlackTests` (73 tests) and `State_testing` (7 tests).
+The mutants were tested with all three suites: `WhiteTests` (11 tests), `BlackTests` (51 tests) and `State_testing` (8 tests).
 
 ### Results on the original code
 
-78 of the 91 tests pass and 13 fail. The 13 failures are all in `BlackTests`, where the code does not match the requirements (the Black Box Doc explains each one). Because these 13 tests already fail on the original code, they are not counted when deciding whether a mutant is killed.
+63 of the 70 tests pass and 7 fail. The 7 failures are all in `BlackTests`, where the code does not match the requirements (the Black Box Doc explains each one). Because these 7 tests already fail on the original code, they are not counted when deciding whether a mutant is killed.
 
 ## Mutants
 
@@ -87,5 +87,5 @@ The score is for the three suites together: a mutant counts as killed if any sui
 ### Why each suite misses some mutants
 
 - `WhiteTests` covers each branch but not exact boundaries or zero amounts, has no withdrawal from a suspended account, and has no tests for `transfer` or `updateStatus`
-- `BlackTests` never calls `updateStatus`, so it misses M16, M17 and M21. It misses M20 because its only suspended-account credit check uses an amount of 50, and that test already fails on the original code, so it is ignored
+- `BlackTests` never calls `updateStatus`, so it misses M16, M17 and M21. It misses M20 because it has no tests for `validateTransactionMetrics`
 - `State_testing` only tests status transitions, so it misses every mutant outside `updateStatus`
