@@ -1,14 +1,12 @@
 ## Test Suite
 
-The mutants were tested with all three suites: `WhiteTests` (11 tests), `BlackTests` (73 tests) and `State_testing` (7 tests)
+The mutants were tested with all three suites: `WhiteTests` (11 tests), `BlackTests` (73 tests) and `State_testing` (7 tests).
 
 ### Results on the original code
 
-78 of the 91 tests pass and 13 fail. The 13 failures are all in `BlackTests`, where the code does not match the requirements 
-Because these 13 tests already fail on the original code, they are not counted when deciding whether a mutant is killed.
+78 of the 91 tests pass and 13 fail. The 13 failures are all in `BlackTests`, where the code does not match the requirements (the Black Box Doc explains each one). Because these 13 tests already fail on the original code, they are not counted when deciding whether a mutant is killed.
 
 ## Mutants
-
 
 | Mutant | Method                       | Original statement                                                                        | Mutated statement                                                                | Defect represented                                                                                                   |
 | ------ | ---------------------------- | ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
@@ -39,115 +37,59 @@ Because these 13 tests already fail on the original code, they are not counted w
 
 ## Results
 
-A mutant is killed if at least one test that passes on the original code fails on the mutant. Each suite has its own table. For a killed mutant, the table shows one input from that suite that detects it; some mutants are detected by more than one.
+A mutant is killed if at least one test that passes on the original code fails on the mutant. The table shows one test that kills each mutant and the input it uses; some mutants are killed by more than one test.
 
 Transfers use a Verified target with a balance of 0 unless stated otherwise.
 
-### White-box tests (`WhiteTests`)
-
-| Mutant | Test input                       | Original result | Mutant result   | Outcome  |
-| ------ | -------------------------------- | --------------- | --------------- | -------- |
-| M1     | No test in this suite detects it | -               | -               | Survived |
-| M2     | Closed, bal 1000, deposit 100    | false, bal 1000 | true, bal 1100  | Killed   |
-| M3     | Verified, bal 1000, deposit 100  | true, bal 1100  | true, bal 900   | Killed   |
-| M4     | No test in this suite detects it | -               | -               | Survived |
-| M5     | No test in this suite detects it | -               | -               | Survived |
-| M6     | Verified, bal 500, withdraw 200  | true, bal 300   | true, bal 700   | Killed   |
-| M7     | Closed, bal 1000, deposit 100    | false, bal 1000 | true, bal 1100  | Killed   |
-| M8     | Verified, bal 500, withdraw 200  | true, bal 300   | false, bal 500  | Killed   |
-| M9     | Verified, bal 500, withdraw 600  | false, bal 500  | true, bal -100  | Killed   |
-| M10    | Verified, bal 1000, deposit 100  | true, bal 1100  | false, bal 1000 | Killed   |
-| M11    | No test in this suite detects it | -               | -               | Survived |
-| M12    | No test in this suite detects it | -               | -               | Survived |
-| M13    | No test in this suite detects it | -               | -               | Survived |
-| M14    | No test in this suite detects it | -               | -               | Survived |
-| M15    | No test in this suite detects it | -               | -               | Survived |
-| M16    | No test in this suite detects it | -               | -               | Survived |
-| M17    | No test in this suite detects it | -               | -               | Survived |
-| M18    | No test in this suite detects it | -               | -               | Survived |
-| M19    | No test in this suite detects it | -               | -               | Survived |
-| M20    | No test in this suite detects it | -               | -               | Survived |
-| M21    | No test in this suite detects it | -               | -               | Survived |
-| M22    | Suspended, amount 200, score 700 | false           | true            | Killed   |
-| M23    | No test in this suite detects it | -               | -               | Survived |
-| M24    | No test in this suite detects it | -               | -               | Survived |
-
-### Black-box tests (`BlackTests`)
-
-| Mutant | Test input                                             | Original result                   | Mutant result                    | Outcome  |
-| ------ | ------------------------------------------------------ | --------------------------------- | -------------------------------- | -------- |
-| M1     | Verified, bal 1000, deposit 0                          | false, bal 1000                   | true, bal 1000                   | Killed   |
-| M2     | Closed, bal 1000, deposit 100                          | false, bal 1000                   | true, bal 1100                   | Killed   |
-| M3     | Verified, bal 1000, deposit 250                        | true, bal 1250                    | true, bal 750                    | Killed   |
-| M4     | Verified, bal 500, withdraw 500                        | true, bal 0                       | false, bal 500                   | Killed   |
-| M5     | Suspended, bal 100, withdraw 50                        | false, bal 100                    | true, bal 50                     | Killed   |
-| M6     | Verified, bal 100, withdraw 50                         | true, bal 50                      | true, bal 150                    | Killed   |
-| M7     | Closed, bal 1000, deposit 100                          | false, bal 1000                   | true, bal 1100                   | Killed   |
-| M8     | Suspended, bal 100, withdraw 50                        | false, bal 100                    | true, bal 50                     | Killed   |
-| M9     | Verified, bal 100, withdraw 500                        | false, bal 100                    | true, bal -400                   | Killed   |
-| M10    | Verified, bal 1000, deposit 250                        | true, bal 1250                    | false, bal 1000                  | Killed   |
-| M11    | Verified, bal 500, withdraw 0                          | false, bal 500                    | true, bal 500                    | Killed   |
-| M12    | Source Suspended, bal 1000, transfer 100               | failed, source 1000, target 0     | success, source 900, target 100  | Killed   |
-| M13    | Source Verified, bal 5000, transfer 1000               | success, source 4000, target 1000 | failed, source 5000, target 0    | Killed   |
-| M14    | Source Closed, bal 1000, transfer 100                  | failed, source 1000, target 0     | success, source 900, target 100  | Killed   |
-| M15    | Source Verified, bal 5000, transfer 500                | success, source 4500, target 500  | success, source 5500, target 500 | Killed   |
-| M16    | No test in this suite detects it                       | -                                 | -                                | Survived |
-| M17    | No test in this suite detects it                       | -                                 | -                                | Survived |
-| M18    | Verified, amount 800, score 600                        | true                              | false                            | Killed   |
-| M19    | Source Verified, bal 300, transfer 300                 | success, source 0, target 300     | failed, source 300, target 0     | Killed   |
-| M20    | Source Verified, bal 5000, transfer 0                  | failed, source 5000, target 0     | success, source 5000, target 0   | Killed   |
-| M21    | Verified, amount 500, score 300                        | true                              | false                            | Killed   |
-| M22    | No test in this suite detects it                       | -                                 | -                                | Survived |
-| M23    | No test in this suite detects it                       | -                                 | -                                | Survived |
-| M24    | Source Verified, bal 1000, target Closed, transfer 100 | failed, source 1000, target 0     | success, source 900, target 0    | Killed   |
-
-### State-based tests (`State_testing`)
-
-| Mutant | Test input                                 | Original result | Mutant result | Outcome  |
-| ------ | ------------------------------------------ | --------------- | ------------- | -------- |
-| M1     | No test in this suite detects it           | -               | -             | Survived |
-| M2     | No test in this suite detects it           | -               | -             | Survived |
-| M3     | No test in this suite detects it           | -               | -             | Survived |
-| M4     | No test in this suite detects it           | -               | -             | Survived |
-| M5     | No test in this suite detects it           | -               | -             | Survived |
-| M6     | No test in this suite detects it           | -               | -             | Survived |
-| M7     | No test in this suite detects it           | -               | -             | Survived |
-| M8     | No test in this suite detects it           | -               | -             | Survived |
-| M9     | No test in this suite detects it           | -               | -             | Survived |
-| M10    | No test in this suite detects it           | -               | -             | Survived |
-| M11    | No test in this suite detects it           | -               | -             | Survived |
-| M12    | No test in this suite detects it           | -               | -             | Survived |
-| M13    | No test in this suite detects it           | -               | -             | Survived |
-| M14    | No test in this suite detects it           | -               | -             | Survived |
-| M15    | No test in this suite detects it           | -               | -             | Survived |
-| M16    | Unverified, then Verify, Violation         | Suspended       | Verified      | Killed   |
-| M17    | Unverified, then Verify, Violation, Appeal | Verified        | Suspended     | Killed   |
-| M18    | No test in this suite detects it           | -               | -             | Survived |
-| M19    | No test in this suite detects it           | -               | -             | Survived |
-| M20    | No test in this suite detects it           | -               | -             | Survived |
-| M21    | No test in this suite detects it           | -               | -             | Survived |
-| M22    | No test in this suite detects it           | -               | -             | Survived |
-| M23    | Unverified, then AdminAction               | Closed          | Unverified    | Killed   |
-| M24    | No test in this suite detects it           | -               | -             | Survived |
+| Mutant | Test input                                             | Original result                   | Mutant result                    | Outcome | Killed by                             |
+| ------ | ------------------------------------------------------ | --------------------------------- | -------------------------------- | ------- | ------------------------------------- |
+| M1     | Verified, bal 1000, deposit 0                          | false, bal 1000                   | true, bal 1000                   | Killed  | `BlackTests.zeroDeposit`              |
+| M2     | Closed, bal 1000, deposit 100                          | false, bal 1000                   | true, bal 1100                   | Killed  | `BlackTests.depositClosed`            |
+| M3     | Verified, bal 1000, deposit 250                        | true, bal 1250                    | true, bal 750                    | Killed  | `BlackTests.validDeposit`             |
+| M4     | Verified, bal 500, withdraw 500                        | true, bal 0                       | false, bal 500                   | Killed  | `BlackTests.withdrawAllBalance`       |
+| M5     | Suspended, bal 100, withdraw 50                        | false, bal 100                    | true, bal 50                     | Killed  | `BlackTests.withdrawSuspended`        |
+| M6     | Verified, bal 100, withdraw 50                         | true, bal 50                      | true, bal 150                    | Killed  | `BlackTests.validWithdraw`            |
+| M7     | Closed, bal 1000, deposit 100                          | false, bal 1000                   | true, bal 1100                   | Killed  | `BlackTests.depositClosed`            |
+| M8     | Suspended, bal 100, withdraw 50                        | false, bal 100                    | true, bal 50                     | Killed  | `BlackTests.withdrawSuspended`        |
+| M9     | Verified, bal 100, withdraw 500                        | false, bal 100                    | true, bal -400                   | Killed  | `BlackTests.overdraft`                |
+| M10    | Verified, bal 1000, deposit 250                        | true, bal 1250                    | false, bal 1000                  | Killed  | `BlackTests.validDeposit`             |
+| M11    | Verified, bal 500, withdraw 0                          | false, bal 500                    | true, bal 500                    | Killed  | `BlackTests.withdrawZero`             |
+| M12    | Source Suspended, bal 1000, transfer 100               | failed, source 1000, target 0     | success, source 900, target 100  | Killed  | `BlackTests.transferFromSuspended`    |
+| M13    | Source Verified, bal 5000, transfer 1000               | success, source 4000, target 1000 | failed, source 5000, target 0    | Killed  | `BlackTests.transferAtLimit`          |
+| M14    | Source Closed, bal 1000, transfer 100                  | failed, source 1000, target 0     | success, source 900, target 100  | Killed  | `BlackTests.transferFromClosed`       |
+| M15    | Source Verified, bal 5000, transfer 500                | success, source 4500, target 500  | success, source 5500, target 500 | Killed  | `BlackTests.validTransfer`            |
+| M16    | Unverified, then Verify, Violation                     | Suspended                         | Verified                         | Killed  | `State_testing.checkSuspended`        |
+| M17    | Unverified, then Verify, Violation, Appeal             | Verified                          | Suspended                        | Killed  | `State_testing.checkPathB`            |
+| M18    | Verified, amount 800, score 600                        | true                              | false                            | Killed  | `BlackTests.scoreAtThreshold`         |
+| M19    | Source Verified, bal 300, transfer 300                 | success, source 0, target 300     | failed, source 300, target 0     | Killed  | `BlackTests.transferAllBalance`       |
+| M20    | Source Verified, bal 5000, transfer 0                  | failed, source 5000, target 0     | success, source 5000, target 0   | Killed  | `BlackTests.transferZero`             |
+| M21    | Verified, amount 500, score 300                        | true                              | false                            | Killed  | `BlackTests.amountAtHighValue`        |
+| M22    | Suspended, amount 200, score 700                       | false                             | true                             | Killed  | `WhiteTests.metricsSuspendedHighPath` |
+| M23    | Unverified, then AdminAction                           | Closed                            | Unverified                       | Killed  | `State_testing.checkPathD`            |
+| M24    | Source Verified, bal 1000, target Closed, transfer 100 | failed, source 1000, target 0     | success, source 900, target 0    | Killed  | `BlackTests.transferToClosed`         |
 
 ### Equivalent mutants
 
-None. Every mutant gives a different result from the original for at least one input in the tables above, so none of them are equivalent.
+None. Every mutant gives a different result from the original for at least one input in the table above, so none of them are equivalent.
 
 ## Mutation Score
 
-Mutation Score = 100 * Killed / (Total - Equivalent)
+Mutation Score = 100 * Killed / (Total - Equivalent) = 100 * 24 / (24 - 0) = **100%**
 
-The score is calculated for each test suite on its own. There are 24 mutants and none are equivalent, so the denominator is 24 for every suite.
+| Killed | Survived | Equivalent | Total | Score |
+| ------ | -------- | ---------- | ----- | ----- |
+| 24     | 0        | 0          | 24    | 100%  |
 
-| Suite           | Killed | Survived | Equivalent | Calculation         | Score     |
-| --------------- | ------ | -------- | ---------- | ------------------- | --------- |
-| `WhiteTests`    | 8      | 16       | 0          | 100 * 8 / (24 - 0)  | **33.3%** |
-| `BlackTests`    | 20     | 4        | 0          | 100 * 20 / (24 - 0) | **83.3%** |
-| `State_testing` | 3      | 21       | 0          | 100 * 3 / (24 - 0)  | **12.5%** |
+The score is for the three suites together: a mutant counts as killed if any suite detects it. No single suite kills every mutant:
 
-### Why mutants survive
+| Suite           | Mutants killed                   | Killed |
+| --------------- | -------------------------------- | ------ |
+| `WhiteTests`    | M2, M3, M6, M7, M8, M9, M10, M22 | 8/24   |
+| `BlackTests`    | All except M16, M17, M22, M23    | 20/24  |
+| `State_testing` | M16, M17, M23                    | 3/24   |
 
-- `WhiteTests` covers branches but not exact boundaries, has no withdrawal from a suspended account, and has no tests for `transfer` or `updateStatus`
-- `BlackTests` never calls `updateStatus`, so M16, M17 and M23 survive. M22 survives because it has no passing test that catches the suspended-account amount check
-- `State_testing` only tests status transitions, so every mutant outside `updateStatus` survives
+### Why each suite misses some mutants
+
+- `WhiteTests` covers each branch but not exact boundaries or zero amounts, has no withdrawal from a suspended account, and has no tests for `transfer` or `updateStatus`
+- `BlackTests` never calls `updateStatus`, so it misses M16, M17 and M23. It misses M22 because its only suspended-account credit check uses an amount of 50, and that test already fails on the original code, so it is ignored
+- `State_testing` only tests status transitions, so it misses every mutant outside `updateStatus`

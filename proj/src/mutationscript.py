@@ -38,8 +38,7 @@ print(f"{len(baseline)} tests already fail on the original code (ignored)\n")
 
 # Find M1.java, M2.java, ... and sort them by number (so M10 comes after M9)
 mutants = sorted(SRC.glob("mutants/M*.java"), key=lambda file: int(file.stem[1:]))
-killed = {suite: 0 for suite in SUITES}  # mutants killed by each suite
-total = 0  # mutants that compiled
+killed = total = 0  # total counts only mutants that compiled
 
 for mutant in mutants:
     failed = failed_tests(mutant)
@@ -48,14 +47,16 @@ for mutant in mutants:
         print(f"{mutant.stem}: INVALID (does not compile)")
         continue
     total += 1
-    # A suite kills the mutant if any of its tests fails here but passed on the original
-    killers = {suite for suite, _ in failed - baseline}
-    print(f"{mutant.stem}:")
-    for suite in SUITES:
-        killed[suite] += suite in killers
-        print(f"  {suite}: {'KILLED' if suite in killers else 'SURVIVED'}")
+    # The mutant is killed if any test fails here but passed on the original
+    killers = failed - baseline
+    if killers:
+        killed += 1
+        # Show every test that caught it, as Suite.testName
+        print(f"{mutant.stem}: KILLED by")
+        for suite, test in sorted(killers):
+            print(f"  {suite}.{test.removesuffix('()')}")
+    else:
+        print(f"{mutant.stem}: SURVIVED")
 
-# Mutation score = 100 * killed / total, for each suite on its own
-print("\nMutation score per suite:")
-for suite in SUITES:
-    print(f"  {suite}: {killed[suite]}/{total} Killed | {100 * killed[suite] / max(total, 1):.1f}%")
+# Mutation score = 100 * killed / total, all suites combined
+print(f"\nSummary: {killed}/{total} Killed | Mutation Score: {100 * killed / max(total, 1):.1f}%")
