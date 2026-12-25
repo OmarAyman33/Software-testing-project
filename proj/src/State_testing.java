@@ -47,8 +47,23 @@ public class State_testing {
         assertEquals("Closed", account.getStatus());
     }
 
-    // event and transition coverage
-
+    // event coverage
+    
+    @Test
+    public void checkevents() {
+        assertEquals("Unverified", account.getStatus());   // T1 Register
+        account.updateStatus("Verify");
+        assertEquals("Verified", account.getStatus());     // T2 AdminVerify
+        account.updateStatus("Violation");
+        assertEquals("Suspended", account.getStatus());    // T4 Violation
+        account.updateStatus("Appeal");
+        assertEquals("Verified", account.getStatus());     // T6 Appeal
+        account.updateStatus("AdminAction");
+        assertEquals("Closed", account.getStatus());       // T5 AdminClose (from Verified)
+    }
+    
+ 
+    // transition coverage
     // Path A: T1, T2, T4, T7
     @Test
     public void checkPathA() {

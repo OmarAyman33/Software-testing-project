@@ -1,0 +1,30 @@
+{
+	"nodes":[
+		{"id":"cbaafc3c8836a61c","type":"text","text":"Unverified","x":-860,"y":-200,"width":250,"height":60,"color":"3"},
+		{"id":"3feae9269bd74201","type":"text","text":"closed","x":580,"y":-200,"width":240,"height":60,"color":"3"},
+		{"id":"2d16e879eaf87789","type":"text","text":"suspended","x":100,"y":-200,"width":240,"height":60,"color":"3"},
+		{"id":"e8a115ccaebf757d","type":"text","text":"Verified","x":-400,"y":-200,"width":240,"height":60,"color":"3"},
+		{"id":"7140142d6a5a1f05","type":"text","text":"initialize","x":-530,"y":-560,"width":250,"height":60,"color":"3"},
+		{"id":"40a298562a027209","type":"text","text":"closed","x":575,"y":340,"width":240,"height":60,"color":"3"},
+		{"id":"e59e21caa8eb566b","type":"text","text":"Unverified","x":-865,"y":340,"width":250,"height":60,"color":"3"},
+		{"id":"e19b374209e37ba3","type":"text","text":"initialize","x":-535,"y":-20,"width":250,"height":60,"color":"3"},
+		{"id":"35561147712e504e","type":"text","text":"closed","x":400,"y":660,"width":240,"height":60,"color":"3"},
+		{"id":"d988c65de02c65e0","type":"text","text":"initialize","x":-640,"y":660,"width":250,"height":60,"color":"3"},
+		{"id":"9882890fadeaad83","type":"text","text":"Unverified","x":-150,"y":660,"width":250,"height":60,"color":"3"},
+		{"id":"ac5102f34f757097","type":"text","text":"suspended","x":160,"y":340,"width":240,"height":60,"color":"3"},
+		{"id":"a8de4071ffc58a46","type":"text","text":"Verified","x":-410,"y":340,"width":240,"height":60,"color":"3"}
+	],
+	"edges":[
+		{"id":"134232647d18938b","fromNode":"cbaafc3c8836a61c","fromSide":"right","toNode":"e8a115ccaebf757d","toSide":"left","color":"3","label":"Admin verify"},
+		{"id":"1a6231612abff372","fromNode":"e8a115ccaebf757d","fromSide":"right","toNode":"2d16e879eaf87789","toSide":"left","color":"3","label":"policy violation"},
+		{"id":"2ca73ef76df507f3","fromNode":"2d16e879eaf87789","fromSide":"right","toNode":"3feae9269bd74201","toSide":"left","color":"3","label":"Admin closure"},
+		{"id":"e72b961c427176fa","fromNode":"7140142d6a5a1f05","fromSide":"bottom","toNode":"cbaafc3c8836a61c","toSide":"top","color":"3","label":"Add account"},
+		{"id":"39e03890971db59c","fromNode":"e59e21caa8eb566b","fromSide":"right","toNode":"a8de4071ffc58a46","toSide":"left","color":"3","label":"Admin verify"},
+		{"id":"fcec3a4c7dc1a3aa","fromNode":"e19b374209e37ba3","fromSide":"bottom","toNode":"e59e21caa8eb566b","toSide":"top","color":"3","label":"Add account"},
+		{"id":"a2169aa98387b242","fromNode":"a8de4071ffc58a46","fromSide":"right","toNode":"ac5102f34f757097","toSide":"left","color":"3","label":"policy violation"},
+		{"id":"63f6f715c60f3b56","fromNode":"ac5102f34f757097","fromSide":"bottom","toNode":"a8de4071ffc58a46","toSide":"bottom","color":"3","label":"Appeal approved"},
+		{"id":"dc0ad33f1c0e07fd","fromNode":"a8de4071ffc58a46","fromSide":"top","toNode":"40a298562a027209","toSide":"top","color":"3","label":"Admin close"},
+		{"id":"f676e620527750a2","fromNode":"d988c65de02c65e0","fromSide":"right","toNode":"9882890fadeaad83","toSide":"left","color":"3","label":"Add account"},
+		{"id":"d158bcd3480f7d1d","fromNode":"9882890fadeaad83","fromSide":"right","toNode":"35561147712e504e","toSide":"left","color":"3","label":"admin reject"}
+	]
+}
