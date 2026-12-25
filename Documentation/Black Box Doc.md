@@ -1,18 +1,15 @@
 ## Requirements Followed
 
-| ID  | Requirement                                                                                                                                                 |
-| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| R1  | `deposit(amount)` if amount <= 0 -> `false`                                                                                                                 |
-| R2  | Closed account: all operations blocked (deposit, withdraw, transfer)                                                                                        |
-| R3  | Unverified account: all transactions blocked (deposit, withdraw, transfer out)                                                                              |
-| R4  | Suspended account: all transactions blocked (deposit, withdraw, transfer)                                                                                   |
-| R5  | `withdraw(amount)` if amount > balance -> `false`                                                                                                           |
-| R6  | Transfer: amount <= 0, > balance, or > $1,000.00 -> `false`<br>with message _"Transfer failed: Check status, balance, or transfer limit ($1,000.00)"_       |
-| R7  | Transfer limit of $1,000.00 applies per transaction **AND** per day                                                                                         |
-| R8  | Successful operations return a success message                                                                                                              |
-| R9  | account state: Closed or Suspended -> `false` immediately regardless of credit score.                                                                       |
-| R10 | score range: valid is 300 <= score <= 850, Outside the range -> `IllegalArgumentException` <br>_"Invalid credit score. Score must be between 300 and 850."_ |
-| R11 | threshold: amount <= 500.00 -> `true` for any valid score (Verified)<br>amount > 500.00 -> `true` if score >= 600, `false` if score < 600                   |
+| ID  | Requirement                                                                                                                                           |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| R1  | `deposit(amount)` if amount <= 0 -> `false`                                                                                                           |
+| R2  | Closed account: all operations blocked (deposit, withdraw, transfer)                                                                                  |
+| R3  | Unverified account: all transactions blocked (deposit, withdraw, transfer out)                                                                        |
+| R4  | Suspended account: all transactions blocked (deposit, withdraw, transfer)                                                                             |
+| R5  | `withdraw(amount)` if amount > balance -> `false`                                                                                                     |
+| R6  | Transfer: amount <= 0, > balance, or > $1,000.00 -> `false`<br>with message _"Transfer failed: Check status, balance, or transfer limit ($1,000.00)"_ |
+| R7  | Transfer limit of $1,000.00 applies per transaction **AND** per day                                                                                   |
+| R8  | Successful operations return a success message                                                                                                        |
 
 > Note on r6: in the code its outputted as $1000.0 which doesn't match the spec, so we edited the test case to accept that output because it was not a significant or impactful change from the specs.
 
@@ -49,17 +46,6 @@
 | Transfer | target account    | acc doesn't exist           | No     | epT11   |
 | Transfer | daily total       | <= 1000 in one day          | Yes    | epT12   |
 | Transfer | daily total       | > 1000 in one day           | No     | epT13   |
-| Credit   | status            | Verified                    | Yes    | epC1    |
-| Credit   | status            | Suspended                   | No     | epC2    |
-| Credit   | status            | Closed                      | No     | epC3    |
-| Credit   | status            | Unverified                  | No     | epC4    |
-| Credit   | status + score    | Closed, score invalid       | No     | epC5    |
-| Credit   | score             | 300 <= score <= 850         | Yes    | epC1    |
-| Credit   | score             | score < 300                 | No     | epC6    |
-| Credit   | score             | score > 850                 | No     | epC7    |
-| Credit   | amount + score    | amt <= 500, any valid score | Yes    | epC8    |
-| Credit   | amount + score    | amt > 500, score >= 600     | Yes    | epC9    |
-| Credit   | amount + score    | amt > 500, score < 600      | No     | epC10   |
 
 ## Boundary Value Analysis Table
 
@@ -86,27 +72,14 @@
 | Transfer | daily 1000 (epT12/epT13) | 600 already sent    | 399.99  | true      | bvaT10  |
 | Transfer | daily 1000 (epT12/epT13) | 600 already sent    | 400.00  | true      | bvaT11  |
 | Transfer | daily 1000 (epT12/epT13) | 600 already sent    | 400.01  | false     | bvaT12  |
-| Credit   | score 300 (epC6/valid)   | Verified, amt 100   | 299     | exception | bvaC1   |
-| Credit   | score 300 (epC6/valid)   | Verified, amt 100   | 300     | true      | bvaC2   |
-| Credit   | score 300 (epC6/valid)   | Verified, amt 100   | 301     | true      | bvaC3   |
-| Credit   | score 850 (valid/epC7)   | Verified, amt 100   | 849     | true      | bvaC4   |
-| Credit   | score 850 (valid/epC7)   | Verified, amt 100   | 850     | true      | bvaC5   |
-| Credit   | score 850 (valid/epC7)   | Verified, amt 100   | 851     | exception | bvaC6   |
-| Credit   | score 600 (epC10/epC9)   | Verified, amt 800   | 599     | false     | bvaC7   |
-| Credit   | score 600 (epC10/epC9)   | Verified, amt 800   | 600     | true      | bvaC8   |
-| Credit   | score 600 (epC10/epC9)   | Verified, amt 800   | 601     | true      | bvaC9   |
-| Credit   | amount 500 (epC8/epC10)  | Verified, score 300 | 499.99  | true      | bvaC10  |
-| Credit   | amount 500 (epC8/epC10)  | Verified, score 300 | 500.00  | true      | bvaC11  |
-| Credit   | amount 500 (epC8/epC10)  | Verified, score 300 | 500.01  | false     | bvaC12  |
 
 ## Black Box Test Failures
 
 | #   | Defect in the code                                                                                 | Spec rule | Failing tests                                                                           | Count |
 | --- | -------------------------------------------------------------------------------------------------- | --------- | --------------------------------------------------------------------------------------- | ----- |
-| 1   | Unverified accounts can still send money and withdraw. Deposits into them also still work.         | R3        | `depositUnverified`, `withdrawUnverified`, `transferFromUnverified`, `creditUnverified` | 4     |
-| 2   | Suspended accounts still accept money: deposits, incoming transfers, and credit checks up to $100. | R4, R9    | `depositSuspended`, `transferToSuspended`, `creditSuspended`                            | 3     |
+| 1   | Unverified accounts can still send money and withdraw. Deposits into them also still work.         | R3        | `depositUnverified`, `withdrawUnverified`, `transferFromUnverified`                     | 3     |
+| 2   | Suspended accounts still accept money: deposits and incoming transfers.                            | R4        | `depositSuspended`, `transferToSuspended`                                               | 2     |
 | 3   | There's no daily transfer limit.                                                                   | R7        | `dailyLimit`, `dailyAboveLimit`                                                         | 2     |
-| 4   | The credit score range 300 to 850 is never checked.                                                | R10       | `creditScoreTooLow`, `creditScoreTooHigh`, `scoreBelowMin`, `scoreAboveMax`             | 4     |
 
 #### 1. Unverified accounts are not blocked
 
@@ -163,28 +136,6 @@ public boolean transfer(Account targetAccount, double amount, double transferLim
 
 Fails because the source status check covers only `"Closed"` and `"Suspended"`
 
-**creditUnverified**: calls `TransactionProcessor.validateTransactionMetrics`
-
-```java
-public static boolean validateTransactionMetrics(double amount, double balance, String status, int creditScore) {
-    if (status.equals("Closed")) {
-        return false;
-    }
-    if (amount <= 0) {
-        return false;
-    }
-    if (status.equals("Suspended") && amount > 100.0) {
-        return false;
-    }
-    if (creditScore < 600 && amount > 500.0) {
-        return false;
-    }
-    return true;
-}
-```
-
-Fails because the method never checks for `"Unverified"`
-
 #### 2. Suspended accounts still accept money
 
 **depositSuspended**: calls `Account.deposit`
@@ -194,17 +145,6 @@ Fails because `deposit` checks only `"Closed"`
 **transferToSuspended**: calls `ClientController.handleTransfer`, which calls `Account.transfer` (code shown in section 1)
 
 Fails because the target check is `targetAccount.getStatus().equals("Closed")` only
-
-**creditSuspended**: calls `TransactionProcessor.validateTransactionMetrics`
-
-```java
-if (status.equals("Suspended") && amount > 100.0) {
-    return false;
-}
-```
-
-Fails because Suspended is rejected only when the amount is over $100. The spec says Suspended must return `false` straight away, whatever the amount.
-The test uses $50, so it passes this check and returns `true`
 
 #### 3. No daily transfer limit
 
@@ -233,5 +173,3 @@ public String handleTransfer(String sourceAccNo, String targetAccNo, double amou
 `dailyTransferLimit` is only compared with each single transfer (`amount > transferLimit`)
 Nothing keeps a running total of what was sent that day
 A transfer of 600 followed by 500 succeed even though together they go over $1,000
-
-#### 4. Credit score range never checked (to be implemented in TDD)
