@@ -30,21 +30,34 @@ flowchart TD
     N10 --> E
 ```
 
-## TDD Test Cases
+## Black-Box Test Cases (7)
 
-| #   | ID  | Test method                        | Account status       | Amount  | Score | Expected                                                                                       | Rule    |
-| --- | --- | ---------------------------------- | -------------------- | ------- | ----- | ---------------------------------------------------------------------------------------------- | ------- |
-| 1   | T30 | `highValueLowScoreRejected`        | Verified             | 500.01  | 599   | `false` and `getLastMessage()` equals the exact denial sentence                                 | R11, R13 |
-| 2   | T24 | `verifiedLowValueMinScoreApproved` | Verified             | 100.0   | 300   | `true`                                                                                         | R11     |
-| 3   | T29 | `lowValueBoundaryApproved`         | Verified             | 500.0   | 300 and 850 | `true` for both                                                                         | R11     |
-| 4   | T27 | `scoreBelowMinThrows`              | Verified             | 100.0   | 299   | throws `IllegalArgumentException` with exact `INVALID_SCORE` message                           | R10     |
-| 5   | T28 | `scoreAboveMaxThrows`              | Verified             | 100.0   | 851   | throws `IllegalArgumentException` with exact `INVALID_SCORE` message                           | R10     |
-| 6   | T33 | `closedAccountRejected`            | Closed               | 100.0   | 850   | `false`                                                                                        | R9      |
-| 7   | T26 | `stateCheckBeforeRangeValidation`  | Closed               | 100.0   | 999   | `false`, no exception                                                                          | R9      |
-| 8   | T25 | `suspendedAccountRejected`         | Suspended            | 100.0   | 850   | `false`                                                                                        | R9      |
-| 9   | T31 | `highValueThresholdScoreApproved`  | Verified             | 500.01  | 600   | `true`                                                                                         | R11     |
-| 10  | T32 | `highValueMaxScoreApproved`        | Verified             | 1000.0  | 850   | `true`                                                                                         | R11     |
-| 11  | —   | `onlyVerifiedAccountIsOperational` | Unverified / `null` / `""` / `"closed"` | 100.0 | 700 | `false` for all                                                                         | R12     |
+These cases are written from the requirements and check required behavior through the public API only.
+
+| # | ID  | Test method                         | Account status                           | Amount | Score        | Expected       | Rule |
+| - | --- | ----------------------------------- | ---------------------------------------- | ------ | ------------ | -------------- | ---- |
+| 1 | T24 | `verifiedLowValueMinScoreApproved`  | Verified                                 | 100.0  | 300          | `true`         | R11  |
+| 2 | T25 | `suspendedAccountRejected`          | Suspended                                | 100.0  | 850          | `false`        | R9   |
+| 3 | T29 | `lowValueBoundaryApproved`          | Verified                                 | 500.0  | 300 and 850  | `true` for both | R11 |
+| 4 | T31 | `highValueThresholdScoreApproved`   | Verified                                 | 500.01 | 600          | `true`         | R11  |
+| 5 | T32 | `highValueMaxScoreApproved`         | Verified                                 | 1000.0 | 850          | `true`         | R11  |
+| 6 | T33 | `closedAccountRejected`             | Closed                                   | 100.0  | 850          | `false`        | R9   |
+| 7 | —   | `onlyVerifiedAccountIsOperational` | Unverified / `null` / `""` / `"closed"` | 100.0  | 700          | `false` for all | R12 |
+
+## White-Box Test Cases (4)
+
+These cases target specific CFG branches, exception paths, message side effects, and validation order.
+
+| # | ID  | Test method                       | Account status | Amount | Score | Branch / path tested                                                   | Expected                                                   | Rule       |
+| - | --- | --------------------------------- | -------------- | ------ | ----- | ---------------------------------------------------------------------- | ---------------------------------------------------------- | ---------- |
+| 1 | T27 | `scoreBelowMinThrows`             | Verified       | 100.0  | 299   | score `< 300` true: `1 → 2 → 4 → 5`                                    | throws `IllegalArgumentException` with exact message       | R10        |
+| 2 | T28 | `scoreAboveMaxThrows`             | Verified       | 100.0  | 851   | score `> 850` true: `1 → 2 → 4 → 5`                                    | throws `IllegalArgumentException` with exact message       | R10        |
+| 3 | T30 | `highValueLowScoreRejected`       | Verified       | 500.01 | 599   | amount `> 500` and score `< 600` true: `1 → 2 → 4 → 6 → 8 → 9`         | `false` and `getLastMessage()` equals the exact denial text | R11, R13   |
+| 4 | T26 | `stateCheckBeforeRangeValidation` | Closed         | 100.0  | 999   | status not `Verified`: `1 → 2 → 3` (returns before range check)        | `false`, no exception                                      | R9, R12    |
+
+> The split is by primary test purpose: the 7 black-box cases check required business behavior; the 4 white-box cases explicitly target implementation branches, path order, or side effects. Several black-box cases also traverse branches, so the two groups are a documentation split, not mutually exclusive test techniques.
+>
+> The invalid-amount branch (`1 → 2 → 4 → 6 → 7`) is implemented but has no test in the final 11-test presentation suite because the optional zero/NaN amount test was removed.
 
 ## TDD Cycle Log
 
