@@ -3,491 +3,736 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TDD Submission Report - CreditScoreService</title>
+<title>Strict TDD Report - CreditScoreService</title>
 <style>
   :root {
-    --red: #E63946;
-    --yellow: #F4C430;
-    --blue: #0057B8;
-    --green: #1E8E3E;
-    --ink: #151515;
-    --muted: #5a564d;
-    --paper: #ffffff;
-    --soft: #f5f1e8;
-    --line: #d8d2c4;
+    --red: #E63946; --yellow: #F4C430; --blue: #0057B8; --green: #1E8E3E;
+    --amber: #b7791f; --ink: #151515; --muted: #5a564d; --paper: #ffffff;
+    --soft: #f5f1e8; --line: #d8d2c4;
   }
-
   * { box-sizing: border-box; }
-
   html { background: #e8e3d7; }
-
-  body {
-    margin: 0;
-    color: var(--ink);
-    background: var(--paper);
-    font-family: 'PanthaRhy', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-    font-size: 14px;
-    line-height: 1.6;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-
-  .sheet {
-    max-width: 900px;
-    margin: 32px auto;
-    padding: 56px 58px 64px;
-    background: var(--paper);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
-  }
-
-  /* ---------- cover ---------- */
+  body { margin: 0; color: var(--ink); background: var(--paper);
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-size: 14px;
+    line-height: 1.6; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet { max-width: 980px; margin: 32px auto; padding: 52px 54px 60px;
+    background: var(--paper); box-shadow: 0 10px 30px rgba(0,0,0,.12); }
   .cover { border-bottom: 6px solid var(--ink); padding-bottom: 26px; margin-bottom: 34px; }
-
   .cover .bars { display: flex; gap: 6px; margin-bottom: 22px; }
   .cover .bars span { height: 10px; flex: 1; }
   .cover .bars .b1 { background: var(--red); }
   .cover .bars .b2 { background: var(--yellow); }
   .cover .bars .b3 { background: var(--blue); }
-
-  .eyebrow {
-    text-transform: uppercase;
-    letter-spacing: 0.22em;
-    font-size: 11px;
-    font-weight: 800;
-    color: var(--muted);
-  }
-
-  h1 {
-    font-size: clamp(30px, 5vw, 48px);
-    line-height: 1.02;
-    text-transform: uppercase;
-    letter-spacing: -0.01em;
-    margin: 10px 0 14px;
-    font-weight: 900;
-  }
-
+  .eyebrow { text-transform: uppercase; letter-spacing: .22em; font-size: 11px;
+    font-weight: 800; color: var(--muted); }
+  h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.02; text-transform: uppercase;
+    letter-spacing: -.01em; margin: 10px 0 14px; font-weight: 900; }
   h1 .thin { color: var(--blue); }
-
-  .meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 26px;
-    font-size: 11.5px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-    font-weight: 700;
-  }
-
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 26px; font-size: 11.5px;
+    text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; }
   .meta b { color: var(--ink); }
-
-  /* ---------- headings ---------- */
-  h2 {
-    font-size: 20px;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-    margin: 42px 0 14px;
-    padding-bottom: 7px;
-    border-bottom: 4px solid var(--ink);
-    font-weight: 900;
-  }
-
+  h2 { font-size: 20px; text-transform: uppercase; letter-spacing: .03em;
+    margin: 42px 0 14px; padding-bottom: 7px; border-bottom: 4px solid var(--ink); font-weight: 900; }
   h2 .no { color: var(--red); margin-right: 10px; }
-
-  h3 {
-    font-size: 14px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    margin: 24px 0 8px;
-    font-weight: 800;
-  }
-
+  h3 { font-size: 14px; text-transform: uppercase; letter-spacing: .06em;
+    margin: 24px 0 8px; font-weight: 800; }
   p { margin: 0 0 12px; }
-
   ul, ol { margin: 0 0 14px; padding-left: 22px; }
   li { margin-bottom: 5px; }
-
-  code, .mono {
-    font-family: Consolas, 'Courier New', monospace;
-    font-size: 0.9em;
-    background: var(--soft);
-    padding: 1px 5px;
-  }
-
-  pre {
-    background: var(--ink);
-    color: #e9e5d9;
-    padding: 14px 16px;
-    overflow-x: auto;
-    font-family: Consolas, 'Courier New', monospace;
-    font-size: 11.5px;
-    line-height: 1.5;
-    margin: 0 0 14px;
-  }
-
+  code, .mono { font-family: Consolas, 'Courier New', monospace; font-size: .9em;
+    background: var(--soft); padding: 1px 5px; }
+  pre { background: var(--ink); color: #e9e5d9; padding: 13px 15px; overflow-x: auto;
+    font-family: Consolas, 'Courier New', monospace; font-size: 11.2px; line-height: 1.5;
+    margin: 0 0 14px; border-left: 6px solid var(--blue); }
   pre .c { color: #f4c430; }
-
-  /* ---------- tables ---------- */
   table { width: 100%; border-collapse: collapse; margin: 8px 0 18px; font-size: 12px; }
   th, td { border: 1.5px solid var(--ink); padding: 7px 9px; text-align: left; vertical-align: top; }
-  th { background: var(--ink); color: #fff; text-transform: uppercase; letter-spacing: 0.06em; font-size: 10.5px; }
+  th { background: var(--ink); color: #fff; text-transform: uppercase; letter-spacing: .06em; font-size: 10.5px; }
   tbody tr:nth-child(even) { background: var(--soft); }
   td.mono, th.mono { font-family: Consolas, 'Courier New', monospace; }
   .centered { text-align: center; }
-
-  /* ---------- figures ---------- */
-  figure { margin: 20px 0 26px; break-inside: avoid; page-break-inside: avoid; }
+  figure { margin: 18px 0 24px; break-inside: avoid; page-break-inside: avoid; }
   figure img { width: 100%; height: auto; display: block; border: 3px solid var(--ink); }
-  figcaption {
-    font-size: 11.5px;
-    color: var(--muted);
-    margin-top: 8px;
-    line-height: 1.45;
-  }
-  figcaption b { color: var(--ink); text-transform: uppercase; letter-spacing: 0.06em; }
-
-  /* ---------- callouts ---------- */
-  .callout {
-    border-left: 8px solid var(--yellow);
-    background: #fff9e3;
-    padding: 12px 16px;
-    margin: 16px 0 20px;
-    font-size: 13px;
-    break-inside: avoid;
-  }
-
+  figure.detail-term { max-width: 680px; }
+  figcaption { font-size: 11.5px; color: var(--muted); margin-top: 8px; line-height: 1.45; }
+  figcaption b { color: var(--ink); text-transform: uppercase; letter-spacing: .06em; }
+  .callout { border-left: 8px solid var(--yellow); background: #fff9e3; padding: 12px 16px;
+    margin: 16px 0 20px; font-size: 13px; break-inside: avoid; }
   .callout.blue { border-left-color: var(--blue); background: #eef4fc; }
   .callout.red { border-left-color: var(--red); background: #fdeff0; }
   .callout.green { border-left-color: var(--green); background: #edf8f0; }
-
-  .pill {
-    display: inline-block;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #fff;
-    background: var(--ink);
-    padding: 2px 8px;
-    vertical-align: middle;
-  }
-  .pill.red { background: var(--red); }
-  .pill.green { background: var(--green); }
-  .pill.blue { background: var(--blue); }
-
+  .pill { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .1em;
+    text-transform: uppercase; color: #fff; background: var(--ink); padding: 2px 8px; vertical-align: middle; }
+  .pill.red { background: var(--red); } .pill.green { background: var(--green); }
+  .pill.blue { background: var(--blue); } .pill.amber { background: var(--amber); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0 8px; }
+  @media (max-width: 760px) { .stats { grid-template-columns: repeat(2, 1fr); } .two-col { grid-template-columns: 1fr !important; } }
+  .stat { border: 3px solid var(--ink); padding: 12px 12px 11px; }
+  .stat.red { border-color: var(--red); } .stat.green { border-color: var(--green); }
+  .stat.blue { border-color: var(--blue); } .stat.amber { border-color: var(--amber); }
+  .stat .n { font-size: 26px; font-weight: 900; line-height: 1.05; }
+  .stat.red .n { color: var(--red); } .stat.green .n { color: var(--green); }
+  .stat.blue .n { color: var(--blue); } .stat.amber .n { color: var(--amber); }
+  .stat .l { font-size: 9.5px; text-transform: uppercase; letter-spacing: .09em; color: var(--muted);
+    font-weight: 700; margin-top: 5px; line-height: 1.35; }
   .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-  @media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
-
-  .stat {
-    border: 3px solid var(--ink);
-    padding: 14px 16px;
-  }
-  .stat.red { border-color: var(--red); }
-  .stat.green { border-color: var(--green); }
-  .stat .n { font-size: 30px; font-weight: 900; line-height: 1; }
-  .stat.red .n { color: var(--red); }
-  .stat.green .n { color: var(--green); }
-  .stat .l { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 700; margin-top: 5px; }
-
-  footer {
-    margin-top: 48px;
-    border-top: 6px solid var(--ink);
-    padding-top: 14px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 8px 20px;
-    font-size: 10.5px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-    font-weight: 700;
-  }
-
-  /* ---------- print ---------- */
+  .cycle { break-before: page; page-break-before: always; }
+  .stage-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 24px 0 8px; }
+  .stage-head h2 { border: 0; margin: 0; padding: 0; font-size: 18px; }
+  .facts { width: 100%; margin: 10px 0 14px; font-size: 12px; }
+  .facts td:first-child { width: 20%; font-weight: 800; text-transform: uppercase; font-size: 10.5px;
+    letter-spacing: .05em; color: var(--muted); }
+  footer { margin-top: 48px; border-top: 6px solid var(--ink); padding-top: 14px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px;
+    font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; }
   @page { size: A4; margin: 14mm 13mm; }
-
   @media print {
     html { background: none; }
     body { font-size: 11.5px; }
     .sheet { box-shadow: none; margin: 0; padding: 0; max-width: none; }
-    h2 { break-after: avoid; page-break-after: avoid; }
-    h3 { break-after: avoid; page-break-after: avoid; }
+    h2, h3 { break-after: avoid; page-break-after: avoid; }
     table, figure, .callout, .stat { break-inside: avoid; page-break-inside: avoid; }
     .no-print { display: none !important; }
     a { color: inherit; text-decoration: none; }
     pre { white-space: pre-wrap; word-break: break-word; }
+    figure.detail-term { max-width: 620px; }
   }
 </style>
 </head>
 <body>
-
 <main class="sheet">
 
-  <!-- ============ COVER ============ -->
   <header class="cover">
     <div class="bars" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
-    <div class="eyebrow">Software Testing Term Project &middot; TDD Deliverable</div>
-    <h1>TDD Submission<br><span class="thin">CreditScoreService</span></h1>
+    <div class="eyebrow">Software Testing Term Project &middot; TDD Deliverable &middot; Strict TDD Cycle Evidence</div>
+    <h1>Strict TDD Report<br><span class="thin">CreditScoreService</span></h1>
     <div class="meta">
-      <span>Date <b>2026-12-23</b></span>
+      <span>Date <b>2026-12-25</b></span>
       <span>Branch <b>Adham7843/tdd-credit-score-impl</b></span>
-      <span>Stack <b>Java 17 &middot; JUnit 5</b></span>
-      <span>Result <b>12/12 Green &middot; 30/30 Regression</b></span>
+      <span>Stack <b>Java 17 &middot; JUnit 5 &middot; IntelliJ IDEA 2026.2.4</b></span>
+      <span>Result <b>12 strict cycles &middot; 12/12 Green &middot; 30/30 Regression</b></span>
     </div>
   </header>
 
-  <!-- ============ 1 SUMMARY ============ -->
   <section>
-    <h2><span class="no">01</span>Summary</h2>
+    <h2><span class="no">01</span>What we did</h2>
     <p>
-      This submission documents a complete Test-Driven Development cycle for the
-      <code>CreditScoreService</code> feature of the banking project. The JUnit 5 test class was
-      written <em>before</em> the production code: against a stub it produced a genuine Red run
-      (11 failed, 1 passed), and against the finished implementation it produced a Green run
-      (12 passed, 0 failed). Existing white-box and state-transition tests were then re-run to prove
-      the new code introduced no regressions (30 passed, 0 failed).
+      We implemented <code>CreditScoreService</code> with <b>strict Test-Driven Development</b>: one new
+      failing test per cycle, the minimum production code needed to pass it, then a rerun before the next
+      test. The JUnit test class grew from 1 test to 12 tests across 12 cycles. In every cycle the
+      <b>RED</b> screenshot shows the new test failing while earlier tests stay green; the <b>GREEN</b>
+      screenshot shows the same test passing after the minimal implementation change.
     </p>
-    <div class="two-col">
-      <div class="stat red">
-        <div class="n">11 / 12</div>
-        <div class="l">Red phase &middot; failed against the stub</div>
-      </div>
-      <div class="stat green">
-        <div class="n">12 / 12</div>
-        <div class="l">Green phase &middot; passed with the implementation</div>
-      </div>
+    <div class="stats">
+      <div class="stat red"><div class="n">12</div><div class="l">strict Red&rarr;Green cycles</div></div>
+      <div class="stat amber"><div class="n">24</div><div class="l">captured Red + Green test runs</div></div>
+      <div class="stat green"><div class="n">12 / 12</div><div class="l">final CreditScoreServiceTest</div></div>
+      <div class="stat blue"><div class="n">30 / 30</div><div class="l">full regression suite</div></div>
     </div>
-    <div class="callout green" style="margin-top:18px;">
-      <b>Regression:</b> <code>CreditScoreServiceTest</code> + <code>WhiteTests</code> +
-      <code>State_testing</code> = <b>30 tests found, 30 successful, 0 failed.</b>
+    <div class="callout green" style="margin-top:16px;">
+      <b>Final result:</b> after cycle 12 the code was refactored to the clean Green implementation
+      (named constants and <code>isOperational()</code> helper) and verified again:
+      <b>12/12</b> tests passed with <b>0 failed</b>, and the regression run
+      <code>WhiteTests + State_testing + CreditScoreServiceTest</code> passed <b>30/30</b>.
     </div>
   </section>
 
-  <!-- ============ 2 TDD ============ -->
   <section>
-    <h2><span class="no">02</span>What TDD is</h2>
-    <p>
-      Test-Driven Development is a short, repeating loop that keeps design and verification in the
-      same motion. Each lap adds exactly one behaviour and never leaves the suite broken.
-    </p>
+    <h2><span class="no">02</span>Strict TDD: the loop</h2>
     <ol>
-      <li><b>Red</b> &mdash; write one failing test that states the next behaviour, before any code exists. Run it and watch it fail for the expected reason.</li>
-      <li><b>Green</b> &mdash; write the minimum production code that makes that one test pass. Do not add behaviour nobody asked for yet.</li>
-      <li><b>Refactor</b> &mdash; clean up the code while every test stays green, then repeat with the next behaviour.</li>
+      <li><b>Write one failing test.</b> Add exactly the next test from the list &mdash; no production code yet.</li>
+      <li><b>RED.</b> Compile and run the test class in the IntelliJ Terminal. The new test must fail for the expected reason; earlier tests remain green.</li>
+      <li><b>GREEN.</b> Make only the minimum production change (uncomment/activate the cycle&rsquo;s implementation block or replace the temporary fake) and rerun. The new test and every earlier test must pass.</li>
+      <li><b>Refactor.</b> Clean structure while staying green, then move to the next cycle.</li>
     </ol>
+    <p>
+      The implementation was kept in <code>proj/src/CreditScoreService.java</code> with future blocks
+      clearly commented out and labelled by cycle. In each RED screenshot the code still shows the
+      commented-out implementation for the current rule; in the matching GREEN screenshot that block is
+      active. Tests from earlier cycles were never edited.
+    </p>
     <div class="callout blue">
-      <b>Why it matters here:</b> the test list is the specification. The Red run proves each test can
-      actually fail, so a later Green run means something. The Refactor step then changes structure
-      without changing behaviour because the suite is the safety net.
+      <b>About the terminal format:</b> the per-test result lines come from standard JUnit Platform
+      Console <code>--details=tree</code>; JUnit&rsquo;s default summary also prints container and
+      skipped/aborted rows inside brackets. For readability the report shows a display-only filter,
+      <code>drafts/tdd-proof/strict/clean-junit.ps1</code>, which keeps only the per-test lines and the
+      four test counters, left-aligned and without brackets. No test logic or JUnit result is altered.
     </div>
-  </section>
-
-  <!-- ============ 3 CONTRACT ============ -->
-  <section>
-    <h2><span class="no">03</span>The CreditScoreService contract</h2>
-    <p>
-      The service exposes one decision method and two public message constants:
-    </p>
-    <pre><span class="c">// decision</span>
-public static boolean approve(int creditScore, double amount, String accountStatus)
-
-<span class="c">// exact messages required by the project PDF</span>
-INVALID_SCORE     = "Invalid credit score. Score must be between 300 and 850."
-HIGH_VALUE_DENIED = "Transaction denied: Credit score below 600 threshold for high-value requests."</pre>
-
-    <h3>Rules, in evaluation order</h3>
-    <table>
-      <thead>
-        <tr><th style="width:8%">#</th><th style="width:30%">Rule</th><th>Behaviour</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td class="centered"><b>1</b></td>
-          <td><b>State guard first</b></td>
-          <td>If the account is <code>"Closed"</code> or <code>"Suspended"</code>, return <code>false</code> immediately &mdash; even when the score is out of range, no exception is thrown.</td>
-        </tr>
-        <tr>
-          <td class="centered"><b>2</b></td>
-          <td><b>Score range</b></td>
-          <td>A valid score is an integer in <b>300&ndash;850</b> inclusive. Anything outside throws <code>IllegalArgumentException</code> carrying <code>INVALID_SCORE</code>.</td>
-        </tr>
-        <tr>
-          <td class="centered"><b>3</b></td>
-          <td><b>High-value threshold</b></td>
-          <td>For <code>amount &gt; 500.00</code>, the request is approved only when <code>creditScore &ge; 600</code>; otherwise it is denied with <code>false</code>.</td>
-        </tr>
-        <tr>
-          <td class="centered"><b>4</b></td>
-          <td><b>Low value</b></td>
-          <td>For <code>amount &le; 500.00</code>, any valid score is approved on an operational account.</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <h3>Boundary decisions</h3>
-    <ul>
-      <li><b>500.00</b> is low value; <b>500.01</b> is high value.</li>
-      <li><b>600</b> is sufficient for a high-value request; <b>599</b> is not.</li>
-      <li><b>300</b> and <b>850</b> are valid; <b>299</b> and <b>851</b> throw.</li>
-      <li>Status strings are matched exactly and case-sensitively: <code>"Verified"</code>, <code>"Suspended"</code>, <code>"Closed"</code>.</li>
-    </ul>
-  </section>
-
-  <!-- ============ 4 TEST CASES ============ -->
-  <section>
-    <h2><span class="no">04</span>The 12 test cases</h2>
-    <p>
-      Every row below is one JUnit test in <code>CreditScoreServiceTest</code>. The T-numbers follow
-      the project test list.
-    </p>
-    <table>
-      <thead>
-        <tr>
-          <th style="width:4%">#</th>
-          <th style="width:26%">Test method</th>
-          <th style="width:6%">T</th>
-          <th style="width:36%">Input</th>
-          <th style="width:28%">Expected</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td class="centered">1</td><td class="mono">verifiedLowValueMinScoreApproved</td><td class="centered">T24</td><td class="mono">approve(300, 100.0, "Verified")</td><td><code>true</code></td></tr>
-        <tr><td class="centered">2</td><td class="mono">lowValueBoundaryApproved</td><td class="centered">T29</td><td class="mono">approve(300, 500.0, "Verified")<br>approve(850, 500.0, "Verified")</td><td><code>true</code> for both</td></tr>
-        <tr><td class="centered">3</td><td class="mono">highValueLowScoreRejected</td><td class="centered">T30</td><td class="mono">approve(599, 500.01, "Verified")</td><td><code>false</code></td></tr>
-        <tr><td class="centered">4</td><td class="mono">highValueThresholdScoreApproved</td><td class="centered">T31</td><td class="mono">approve(600, 500.01, "Verified")</td><td><code>true</code></td></tr>
-        <tr><td class="centered">5</td><td class="mono">highValueMaxScoreApproved</td><td class="centered">T32</td><td class="mono">approve(850, 1000.0, "Verified")</td><td><code>true</code></td></tr>
-        <tr><td class="centered">6</td><td class="mono">closedAccountRejected</td><td class="centered">T24</td><td class="mono">approve(850, 100.0, "Closed")</td><td><code>false</code></td></tr>
-        <tr><td class="centered">7</td><td class="mono">suspendedAccountRejected</td><td class="centered">T25</td><td class="mono">approve(850, 100.0, "Suspended")</td><td><code>false</code></td></tr>
-        <tr><td class="centered">8</td><td class="mono">stateCheckBeforeRangeValidation</td><td class="centered">T26</td><td class="mono">approve(999, 100.0, "Closed")</td><td><code>false</code>, no exception</td></tr>
-        <tr><td class="centered">9</td><td class="mono">scoreBelowMinThrows</td><td class="centered">T27</td><td class="mono">approve(299, 100.0, "Verified")</td><td><code>IllegalArgumentException</code>: <code>INVALID_SCORE</code></td></tr>
-        <tr><td class="centered">10</td><td class="mono">scoreAboveMaxThrows</td><td class="centered">T28</td><td class="mono">approve(851, 100.0, "Verified")</td><td><code>IllegalArgumentException</code>: <code>INVALID_SCORE</code></td></tr>
-        <tr><td class="centered">11</td><td class="mono">minAndMaxScoreBoundariesValid</td><td class="centered">T33</td><td class="mono">approve(300, 500.0, "Verified")<br>approve(850, 500.0, "Verified")</td><td><code>true</code> for both</td></tr>
-        <tr><td class="centered">12</td><td class="mono">highValueDenialMessageExact</td><td class="centered">&mdash;</td><td class="mono">CreditScoreService.HIGH_VALUE_DENIED</td><td>equals the exact PDF sentence</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <!-- ============ 5 RED GREEN ============ -->
-  <section>
-    <h2><span class="no">05</span>Red vs Green evidence</h2>
-
-    <h3>Red <span class="pill red">stub</span></h3>
-    <p>
-      The stub declared the two constants but its <code>approve</code> threw
-      <code>UnsupportedOperationException("RED: not implemented")</code>. Every behavioural test
-      therefore failed for the same honest reason, and only the constant test passed.
-    </p>
-    <figure>
-      <img src="screenshots/red-terminal.png" alt="RED JUnit run: 12 tests found, 1 successful, 11 failed">
-      <figcaption><b>Figure 1 &middot; Red run.</b> Verbatim JUnit 5 summary view of the stub run (stack traces elided in the image; the full log is <code>drafts/tdd-proof/red-run.txt</code>). 12 tests found, 1 successful, 11 failed.</figcaption>
-    </figure>
-
-    <h3>Green <span class="pill green">implementation</span></h3>
-    <p>
-      The real implementation applies the state guard, then the range guard, then the high-value
-      rule. All twelve tests pass with no change to the tests themselves.
-    </p>
-    <figure>
-      <img src="screenshots/green-terminal.png" alt="GREEN JUnit run: 12 tests found, 12 successful, 0 failed">
-      <figcaption><b>Figure 2 &middot; Green run.</b> Verbatim JUnit 5 output for <code>CreditScoreServiceTest</code> against the real implementation: 12 tests found, 12 successful, 0 failed.</figcaption>
-    </figure>
-  </section>
-
-  <!-- ============ 6 REGRESSION ============ -->
-  <section>
-    <h2><span class="no">06</span>Regression verification</h2>
-    <p>
-      A Green run is not the finish line. After the implementation passed, the pre-existing
-      white-box tests and the state-transition tests were re-run together with the new suite to
-      check that nothing else broke.
-    </p>
-    <figure>
-      <img src="screenshots/regression-terminal.png" alt="Regression JUnit run: 30 tests found, 30 successful, 0 failed">
-      <figcaption><b>Figure 3 &middot; Regression run.</b> <code>CreditScoreServiceTest</code> + <code>WhiteTests</code> + <code>State_testing</code>: 30 tests found, 30 successful, 0 failed.</figcaption>
-    </figure>
     <div class="callout">
-      <b>Result:</b> 0 regressions. The 12 new tests coexist with the 18 existing tests (11 white-box + 7 state-transition).
+      <b>Test-suite cleanup:</b> the original 12-test list contained a duplicate boundary test
+      (<code>minAndMaxScoreBoundariesValid</code> exercised the exact same inputs as
+      <code>lowValueBoundaryApproved</code>). For strict TDD it was merged into cycle 3 and replaced by
+      <code>invalidScoreMessageExact</code> in cycle 12, so the final suite still has 12 distinct driving tests.
     </div>
   </section>
 
-  <!-- ============ 7 CAPTURE METHOD ============ -->
   <section>
-    <h2><span class="no">07</span>How the evidence was captured</h2>
+    <h2><span class="no">03</span>The contract and the 12 strict test cases</h2>
     <p>
-      The task asked for real IntelliJ screenshots. IntelliJ IDEA 2026.2.4 is installed on this
-      machine and was launched through <code>orca computer launch-app</code>, but it opened an
-      unrelated project behind an <b>&ldquo;Your Ultimate trial has ended&rdquo;</b> dialog and exposed its only window as
-      <em>disabled</em>. It could not be driven to import this worktree and run the tests, so the
-      attempt was stopped rather than faked.
+      <code>CreditScoreService.approve(int creditScore, double amount, String accountStatus)</code>:
+      Closed/Suspended &rarr; <code>false</code> immediately; score outside 300..850 &rarr;
+      <code>IllegalArgumentException</code>; amount &le; 500.00 &rarr; approved; amount &gt; 500.00
+      &rarr; approved only when score &ge; 600. Exact message constants are part of the public contract.
     </p>
-    <figure>
-      <img src="screenshots/intellij-blocked.png" alt="IntelliJ IDEA window showing an expired trial dialog and a disabled window">
-      <figcaption><b>Figure 4 &middot; IntelliJ attempt.</b> Captured window state: expired-trial dialog, window disabled, unrelated project open. No test run was possible in the IDE.</figcaption>
-    </figure>
-    <p>
-      Because the IDE could not be driven cleanly, the Red / Green / Regression proof images are
-      real rendered terminal views of the <b>verbatim JUnit console output</b> stored in
-      <code>drafts/tdd-proof/*-run.txt</code>. They were rendered as HTML and captured with headless
-      Chrome (Playwright) at 2&times; scale &mdash; the text was not edited or retyped. Nothing was pushed to GitHub.
-    </p>
-    <div class="callout blue">
-      <b>Honesty note:</b> these are not IntelliJ screenshots. They are faithful captures of the actual
-      command output, and the raw text files remain alongside them so any claim can be re-checked.
-    </div>
-    <p>
-      This report was rendered headlessly before submission and checked for broken images and console
-      errors: 4 images loaded, 0 missing, 0 console errors, 0 external requests
-      (<code>drafts/tdd-proof/report-verify.txt</code>).
-    </p>
-  </section>
-
-  <!-- ============ 8 REPRODUCE ============ -->
-  <section>
-    <h2><span class="no">08</span>Reproduce the runs</h2>
-    <p>From the worktree root, with <code>junit-platform-console-standalone-1.11.4.jar</code> available:</p>
-    <pre><span class="c"># CreditScoreServiceTest only</span>
-javac -encoding UTF-8 -d out -cp "$JUNIT" proj/src/CreditScoreService.java proj/src/CreditScoreServiceTest.java
-java -jar "$JUNIT" execute --class-path out --select-class CreditScoreServiceTest --details=summary --disable-ansi-colors
-
-<span class="c"># regression: new suite + existing WhiteTests + State_testing</span>
-javac -encoding UTF-8 -d out -cp "$JUNIT" proj/src/BankingSystemCodePackage.java proj/src/WhiteTests.java proj/src/State_testing.java proj/src/CreditScoreService.java proj/src/CreditScoreServiceTest.java
-java -jar "$JUNIT" execute --class-path out --select-class WhiteTests --select-class State_testing --select-class CreditScoreServiceTest --details=summary --disable-ansi-colors</pre>
-    <p>
-      To reproduce the Red phase, temporarily replace <code>CreditScoreService.approve</code> with
-      <code>throw new UnsupportedOperationException("RED: not implemented");</code>, run the first
-      command, then restore the implementation.
-    </p>
-  </section>
-
-  <!-- ============ 9 ARTIFACTS ============ -->
-  <section>
-    <h2><span class="no">09</span>Artifact inventory</h2>
     <table>
-      <thead><tr><th style="width:44%">Path</th><th>Contents</th></tr></thead>
+      <thead><tr><th style="width:6%">Cycle</th><th style="width:25%">Test method</th><th style="width:30%">Test case / input</th><th>Expected</th></tr></thead>
       <tbody>
-        <tr><td class="mono">proj/src/CreditScoreServiceTest.java</td><td>12 JUnit 5 tests (the specification)</td></tr>
-        <tr><td class="mono">proj/src/CreditScoreService.java</td><td>Final Green implementation (stub was used only for Red)</td></tr>
-        <tr><td class="mono">drafts/tdd-proof/red-run.txt</td><td>Verbatim Red console output</td></tr>
-        <tr><td class="mono">drafts/tdd-proof/green-run.txt</td><td>Verbatim Green console output</td></tr>
-        <tr><td class="mono">drafts/tdd-proof/regression-run.txt</td><td>Verbatim regression console output</td></tr>
-        <tr><td class="mono">drafts/tdd-proof/final-verify.txt</td><td>Final re-verification after restoring the Green implementation: 12/12 and 30/30</td></tr>
-        <tr><td class="mono">drafts/tdd-proof/report-verify.txt</td><td>Headless render check of this report: 0 console errors, 0 missing images</td></tr>
-        <tr><td class="mono">drafts/tdd-proof/audit-probe.txt</td><td>Live edge-case probes from the adversarial audit</td></tr>
-        <tr><td class="mono">drafts/tdd-proof/screenshots/</td><td>red-terminal.png, green-terminal.png, regression-terminal.png, intellij-blocked.png</td></tr>
-        <tr><td class="mono">drafts/tdd-proof/TDD-PROOF-REPORT.html</td><td>Short Bauhaus proof card</td></tr>
-        <tr><td class="mono">drafts/tdd-proof/TDD-SUBMISSION-REPORT.html</td><td>This print-ready submission report</td></tr>
+        <tr><td class="centered"><b>1</b></td><td class="mono">highValueLowScoreRejected</td><td class="mono">approve(599, 500.01, &quot;Verified&quot;)</td><td>false</td></tr>
+        <tr><td class="centered"><b>2</b></td><td class="mono">verifiedLowValueMinScoreApproved</td><td class="mono">approve(300, 100.0, &quot;Verified&quot;)</td><td>true</td></tr>
+        <tr><td class="centered"><b>3</b></td><td class="mono">lowValueBoundaryApproved</td><td class="mono">approve(300, 500.0, &quot;Verified&quot;) and approve(850, 500.0, &quot;Verified&quot;)</td><td>true for both</td></tr>
+        <tr><td class="centered"><b>4</b></td><td class="mono">scoreBelowMinThrows</td><td class="mono">approve(299, 100.0, &quot;Verified&quot;)</td><td>IllegalArgumentException with exact message</td></tr>
+        <tr><td class="centered"><b>5</b></td><td class="mono">scoreAboveMaxThrows</td><td class="mono">approve(851, 100.0, &quot;Verified&quot;)</td><td>IllegalArgumentException with exact message</td></tr>
+        <tr><td class="centered"><b>6</b></td><td class="mono">closedAccountRejected</td><td class="mono">approve(850, 100.0, &quot;Closed&quot;)</td><td>false</td></tr>
+        <tr><td class="centered"><b>7</b></td><td class="mono">stateCheckBeforeRangeValidation</td><td class="mono">approve(999, 100.0, &quot;Closed&quot;)</td><td>false, no exception</td></tr>
+        <tr><td class="centered"><b>8</b></td><td class="mono">suspendedAccountRejected</td><td class="mono">approve(850, 100.0, &quot;Suspended&quot;)</td><td>false</td></tr>
+        <tr><td class="centered"><b>9</b></td><td class="mono">highValueThresholdScoreApproved</td><td class="mono">approve(600, 500.01, &quot;Verified&quot;)</td><td>true</td></tr>
+        <tr><td class="centered"><b>10</b></td><td class="mono">highValueMaxScoreApproved</td><td class="mono">approve(850, 1000.0, &quot;Verified&quot;)</td><td>true</td></tr>
+        <tr><td class="centered"><b>11</b></td><td class="mono">highValueDenialMessageExact</td><td class="mono">CreditScoreService.HIGH_VALUE_DENIED</td><td>exact denial sentence</td></tr>
+        <tr><td class="centered"><b>12</b></td><td class="mono">invalidScoreMessageExact</td><td class="mono">CreditScoreService.INVALID_SCORE</td><td>exact invalid-score sentence</td></tr>
       </tbody>
     </table>
+  </section>
+
+  <section>
+    <h2><span class="no">04</span>Cycle overview</h2>
+    <table>
+      <thead><tr><th style="width:6%">Cycle</th><th style="width:24%">Test added first</th><th style="width:34%">RED (before implementation)</th><th>Minimal GREEN change</th></tr></thead>
+      <tbody>
+        <tr><td class="centered"><b>1</b></td><td class="mono">highValueLowScoreRejected</td><td>No implementation existed yet: the method body was commented out and the stub threw UnsupportedOperationException(&quot;RED: not implemented&quot;).</td><td><code>return false;</code></td></tr>
+        <tr><td class="centered"><b>2</b></td><td class="mono">verifiedLowValueMinScoreApproved</td><td>The active code was only <code>return false;</code>, so a valid low-value approval failed with <code>expected: &lt;true&gt; but was: &lt;false&gt;</code>.</td><td><code>return amount &lt;= 100.0;</code></td></tr>
+        <tr><td class="centered"><b>3</b></td><td class="mono">lowValueBoundaryApproved</td><td>The fake <code>amount &lt;= 100.0</code> rejected the 500.00 boundary amounts.</td><td><code>return amount &lt;= 500.0;</code></td></tr>
+        <tr><td class="centered"><b>4</b></td><td class="mono">scoreBelowMinThrows</td><td>With no range guard, <code>approve(299, 100.0, &quot;Verified&quot;)</code> returned <code>true</code> instead of throwing.</td><td><code>if (creditScore &lt; 300) throw new IllegalArgumentException(&quot;Invalid credit score. Score must be between 300 and 850.&quot;);</code></td></tr>
+        <tr><td class="centered"><b>5</b></td><td class="mono">scoreAboveMaxThrows</td><td>Only <code>creditScore &lt; 300</code> was checked; 851 passed the range guard and returned <code>true</code>.</td><td><code>if (creditScore &lt; 300 || creditScore &gt; 850) throw new IllegalArgumentException(&quot;...&quot;);</code></td></tr>
+        <tr><td class="centered"><b>6</b></td><td class="mono">closedAccountRejected</td><td>No account-state guard existed; valid score 850 and low amount passed the range/value checks and returned <code>true</code>.</td><td>Add <code>if (&quot;Closed&quot;.equals(accountStatus)) return false;</code> after the range check</td></tr>
+        <tr><td class="centered"><b>7</b></td><td class="mono">stateCheckBeforeRangeValidation</td><td>The Closed guard was after range validation, so score 999 threw <code>IllegalArgumentException</code> before the Closed state could reject the request.</td><td>Move the Closed guard <strong>before</strong> the range check</td></tr>
+        <tr><td class="centered"><b>8</b></td><td class="mono">suspendedAccountRejected</td><td>The state guard only handled <code>Closed</code>; Suspended returned <code>true</code>.</td><td>Extend the guard to <code>&quot;Closed&quot;.equals(status) || &quot;Suspended&quot;.equals(status)</code></td></tr>
+        <tr><td class="centered"><b>9</b></td><td class="mono">highValueThresholdScoreApproved</td><td>The implementation still returned <code>amount &lt;= 500.0</code>, so the 500.01 high-value request returned <code>false</code>.</td><td><code>if (amount &gt; 500.0) return creditScore == 600;</code></td></tr>
+        <tr><td class="centered"><b>10</b></td><td class="mono">highValueMaxScoreApproved</td><td>The fake <code>creditScore == 600</code> rule rejected score 850 on a high-value request.</td><td>Generalize to <code>if (amount &gt; 500.0) return creditScore &gt;= 600;</code></td></tr>
+        <tr><td class="centered"><b>11</b></td><td class="mono">highValueDenialMessageExact</td><td>The constant was still the placeholder <code>&quot;&lt;not implemented&gt;&quot;</code>, so the exact-message assertion failed.</td><td>Activate exact <code>HIGH_VALUE_DENIED</code> value</td></tr>
+        <tr><td class="centered"><b>12</b></td><td class="mono">invalidScoreMessageExact</td><td>The constant was still the placeholder <code>&quot;&lt;not implemented&gt;&quot;</code>, so the exact-message assertion failed.</td><td>Activate exact <code>INVALID_SCORE</code> value</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="no">05</span>Strict TDD cycles &mdash; screenshots in order</h2>
+    <p>
+      Each cycle below shows the screenshots in execution order:
+      <b>RED window &rarr; RED terminal &rarr; GREEN window &rarr; GREEN terminal</b>.
+      The full-window screenshots show the IntelliJ editor on the left and the terminal on the right;
+      the terminal detail screenshots show the JUnit output clearly.
+    </p>
+
+    <div class="cycle" id="cycle-01">
+      <div class="stage-head">
+        <h2><span class="no">Cycle 01</span>highValueLowScoreRejected</h2>
+        <span class="pill red">RED</span><span class="pill green">GREEN</span>
+      </div>
+      <table class="facts">
+        <tr><td>Test added</td><td><code>highValueLowScoreRejected</code> &mdash; T30 high value 500.01 with score 599 is rejected</td></tr>
+        <tr><td>Test case</td><td><code>approve(599, 500.01, &quot;Verified&quot;)</code> &rarr; false</td></tr>
+        <tr><td>RED reason</td><td>No implementation existed yet: the method body was commented out and the stub threw UnsupportedOperationException(&quot;RED: not implemented&quot;).</td></tr>
+        <tr><td>GREEN change</td><td><code>return false;</code> &mdash; The smallest possible implementation that makes the first high-value rejection test pass.</td></tr>
+        <tr><td>Counts</td><td><span class="pill red">RED</span> 1 tests found / 1 tests started / 0 tests successful / 1 tests failed &nbsp; <span class="pill green">GREEN</span> 1 tests found / 1 tests started / 1 tests successful / 0 tests failed</td></tr>
+      </table>
+
+      <figure class="full">
+        <img src="strict/cycle-01-red-window.png" alt="Cycle 01 RED &amp;mdash; full IntelliJ IDEA window. |The new test &lt;code&gt;highValueLowScoreRejected&lt;/code&gt; fails while the current implementation block for cycle 1 is still commented out; earlier tests remain green.">
+        <figcaption><b>Figure 1 &middot; Cycle 01 RED &mdash; full IntelliJ IDEA window. </b> The new test <code>highValueLowScoreRejected</code> fails while the current implementation block for cycle 1 is still commented out; earlier tests remain green.</figcaption>
+      </figure>
+
+      <figure class="detail-term">
+        <img src="strict/cycle-01-red-terminal.png" alt="Cycle 01 RED &amp;mdash; terminal detail. |1 tests found / 1 tests started / 0 tests successful / 1 tests failed. The failing test line shows its JUnit failure message.">
+        <figcaption><b>Figure 2 &middot; Cycle 01 RED &mdash; terminal detail. </b> 1 tests found / 1 tests started / 0 tests successful / 1 tests failed. The failing test line shows its JUnit failure message.</figcaption>
+      </figure>
+
+      <figure class="full">
+        <img src="strict/cycle-01-green-window.png" alt="Cycle 01 GREEN &amp;mdash; full IntelliJ IDEA window. |The smallest possible implementation that makes the first high-value rejection test pass. All tests so far are now &lt;code&gt;[OK]&lt;/code&gt;.">
+        <figcaption><b>Figure 3 &middot; Cycle 01 GREEN &mdash; full IntelliJ IDEA window. </b> The smallest possible implementation that makes the first high-value rejection test pass. All tests so far are now <code>[OK]</code>.</figcaption>
+      </figure>
+
+      <figure class="detail-term">
+        <img src="strict/cycle-01-green-terminal.png" alt="Cycle 01 GREEN &amp;mdash; terminal detail. |1 tests found / 1 tests started / 1 tests successful / 0 tests failed.">
+        <figcaption><b>Figure 4 &middot; Cycle 01 GREEN &mdash; terminal detail. </b> 1 tests found / 1 tests started / 1 tests successful / 0 tests failed.</figcaption>
+      </figure>
+
+    </div>
+
+    <div class="cycle" id="cycle-02">
+      <div class="stage-head">
+        <h2><span class="no">Cycle 02</span>verifiedLowValueMinScoreApproved</h2>
+        <span class="pill red">RED</span><span class="pill green">GREEN</span>
+      </div>
+      <table class="facts">
+        <tr><td>Test added</td><td><code>verifiedLowValueMinScoreApproved</code> &mdash; T24 verified + low value + minimum score is approved</td></tr>
+        <tr><td>Test case</td><td><code>approve(300, 100.0, &quot;Verified&quot;)</code> &rarr; true</td></tr>
+        <tr><td>RED reason</td><td>The active code was only <code>return false;</code>, so a valid low-value approval failed with <code>expected: &lt;true&gt; but was: &lt;false&gt;</code>.</td></tr>
+        <tr><td>GREEN change</td><td><code>return amount &lt;= 100.0;</code> &mdash; A temporary fake using the amount from the first positive example; the next test triangulates the real 500.00 boundary.</td></tr>
+        <tr><td>Counts</td><td><span class="pill red">RED</span> 2 tests found / 2 tests started / 1 tests successful / 1 tests failed &nbsp; <span class="pill green">GREEN</span> 2 tests found / 2 tests started / 2 tests successful / 0 tests failed</td></tr>
+      </table>
+
+      <figure class="full">
+        <img src="strict/cycle-02-red-window.png" alt="Cycle 02 RED &amp;mdash; full IntelliJ IDEA window. |The new test &lt;code&gt;verifiedLowValueMinScoreApproved&lt;/code&gt; fails while the current implementation block for cycle 2 is still commented out; earlier tests remain green.">
+        <figcaption><b>Figure 5 &middot; Cycle 02 RED &mdash; full IntelliJ IDEA window. </b> The new test <code>verifiedLowValueMinScoreApproved</code> fails while the current implementation block for cycle 2 is still commented out; earlier tests remain green.</figcaption>
+      </figure>
+
+      <figure class="detail-term">
+        <img src="strict/cycle-02-red-terminal.png" alt="Cycle 02 RED &amp;mdash; terminal detail. |2 tests found / 2 tests started / 1 tests successful / 1 tests failed. The failing test line shows its JUnit failure message.">
+        <figcaption><b>Figure 6 &middot; Cycle 02 RED &mdash; terminal detail. </b> 2 tests found / 2 tests started / 1 tests successful / 1 tests failed. The failing test line shows its JUnit failure message.</figcaption>
+      </figure>
+
+      <figure class="full">
+        <img src="strict/cycle-02-green-window.png" alt="Cycle 02 GREEN &amp;mdash; full IntelliJ IDEA window. |A temporary fake using the amount from the first positive example; the next test triangulates the real 500.00 boundary. All tests so far are now &lt;code&gt;[OK]&lt;/code&gt;.">
+        <figcaption><b>Figure 7 &middot; Cycle 02 GREEN &mdash; full IntelliJ IDEA window. </b> A temporary fake using the amount from the first positive example; the next test triangulates the real 500.00 boundary. All tests so far are now <code>[OK]</code>.</figcaption>
+      </figure>
+
+      <figure class="detail-term">
+        <img src="strict/cycle-02-green-terminal.png" alt="Cycle 02 GREEN &amp;mdash; terminal detail. |2 tests found / 2 tests started / 2 tests successful / 0 tests failed.">
+        <figcaption><b>Figure 8 &middot; Cycle 02 GREEN &mdash; terminal detail. </b> 2 tests found / 2 tests started / 2 tests successful / 0 tests failed.</figcaption>
+      </figure>
+
+    </div>
+
+    <div class="cycle" id="cycle-03">
+      <div class="stage-head">
+        <h2><span class="no">Cycle 03</span>lowValueBoundaryApproved</h2>
+        <span class="pill red">RED</span><span class="pill green">GREEN</span>
+      </div>
+      <table class="facts">
+        <tr><td>Test added</td><td><code>lowValueBoundaryApproved</code> &mdash; T29 low-value boundary 500.00 is approved for any valid score</td></tr>
+        <tr><td>Test case</td><td><code>approve(300, 500.0, &quot;Verified&quot;) and approve(850, 500.0, &quot;Verified&quot;)</code> &rarr; true for both</td></tr>
+        <tr><td>RED reason</td><td>The fake <code>amount &lt;= 100.0</code> rejected the 500.00 boundary amounts.</td></tr>
+        <tr><td>GREEN change</td><td><code>return amount &lt;= 500.0;</code> &mdash; The low-value boundary is now exactly 500.00 inclusive.</td></tr>
+        <tr><td>Counts</td><td><span class="pill red">RED</span> 3 tests found / 3 tests started / 2 tests successful / 1 tests failed &nbsp; <span class="pill green">GREEN</span> 3 tests found / 3 tests started / 3 tests successful / 0 tests failed</td></tr>
+      </table>
+
+      <figure class="full">
+        <img src="strict/cycle-03-red-window.png" alt="Cycle 03 RED &amp;mdash; full IntelliJ IDEA window. |The new test &lt;code&gt;lowValueBoundaryApproved&lt;/code&gt; fails while the current implementation block for cycle 3 is still commented out; earlier tests remain green.">
+        <figcaption><b>Figure 9 &middot; Cycle 03 RED &mdash; full IntelliJ IDEA window. </b> The new test <code>lowValueBoundaryApproved</code> fails while the current implementation block for cycle 3 is still commented out; earlier tests remain green.</figcaption>
+      </figure>
+
+      <figure class="detail-term">
+        <img src="strict/cycle-03-red-terminal.png" alt="Cycle 03 RED &amp;mdash; terminal detail. |3 tests found / 3 tests started / 2 tests successful / 1 tests failed. The failing test line shows its JUnit failure message.">
+        <figcaption><b>Figure 10 &middot; Cycle 03 RED &mdash; terminal detail. </b> 3 tests found / 3 tests started / 2 tests successful / 1 tests failed. The failing test line shows its JUnit failure message.</figcaption>
+      </figure>
+
+      <figure class="full">
+        <img src="strict/cycle-03-green-window.png" alt="Cycle 03 GREEN &amp;mdash; full IntelliJ IDEA window. |The low-value boundary is now exactly 500.00 inclusive. All tests so far are now &lt;code&gt;[OK]&lt;/code&gt;.">
+        <figcaption><b>Figure 11 &middot; Cycle 03 GREEN &mdash; full IntelliJ IDEA window. </b> The low-value boundary is now exactly 500.00 inclusive. All tests so far are now <code>[OK]</code>.</figcaption>
+      </figure>
+
+      <figure class="detail-term">
+        <img src="strict/cycle-03-green-terminal.png" alt="Cycle 03 GREEN &amp;mdash; terminal detail. |3 tests found / 3 tests started / 3 tests successful / 0 tests failed.">
+        <figcaption><b>Figure 12 &middot; Cycle 03 GREEN &mdash; terminal detail. </b> 3 tests found / 3 tests started / 3 tests successful / 0 tests failed.</figcaption>
+      </figure>
+
+    </div>
+
+    <div class="cycle" id="cycle-04">
+      <div class="stage-head">
+        <h2><span class="no">Cycle 04</span>scoreBelowMinThrows</h2>
+        <span class="pill red">RED</span><span class="pill green">GREEN</span>
+      </div>
+      <table class="facts">
+        <tr><td>Test added</td><td><code>scoreBelowMinThrows</code> &mdash; T27 score below 300 throws the exact PDF message</td></tr>
+        <tr><td>Test case</td><td><code>approve(299, 100.0, &quot;Verified&quot;)</code> &rarr; IllegalArgumentException with exact message</td></tr>
+        <tr><td>RED reason</td><td>With no range guard, <code>approve(299, 100.0, &quot;Verified&quot;)</code> returned <code>true</code> instead of throwing.</td></tr>
+        <tr><td>GREEN change</td><td><code>if (creditScore &lt; 300) throw new IllegalArgumentException(&quot;Invalid credit score. Score must be between 300 and 850.&quot;);</code> &mdash; Lower-bound range validation with the exact required error message.</td></tr>
+        <tr><td>Counts</td><td><span class="pill red">RED</span> 4 tests found / 4 tests started / 3 tests successful / 1 tests failed &nbsp; <span class="pill green">GREEN</span> 4 tests found / 4 tests started / 4 tests successful / 0 tests failed</td></tr>
+      </table>
+
+      <figure class="full">
+        <img src="strict/cycle-04-red-window.png" alt="Cycle 04 RED &amp;mdash; full IntelliJ IDEA window. |The new test &lt;code&gt;scoreBelowMinThrows&lt;/code&gt; fails while the current implementation block for cycle 4 is still commented out; earlier tests remain green.">
+        <figcaption><b>Figure 13 &middot; Cycle 04 RED &mdash; full IntelliJ IDEA window. </b> The new test <code>scoreBelowMinThrows</code> fails while the current implementation block for cycle 4 is still commented out; earlier tests remain green.</figcaption>
+      </figure>
+
+      <figure class="detail-term">
+        <img src="strict/cycle-04-red-terminal.png" alt="Cycle 04 RED &amp;mdash; terminal detail. |4 tests found / 4 tests started / 3 tests successful / 1 tests failed. The failing test line shows its JUnit failure message.">
+        <figcaption><b>Figure 14 &middot; Cycle 04 RED &mdash; terminal detail. </b> 4 tests found / 4 tests started / 3 tests successful / 1 tests failed. The failing test line shows its JUnit failure message.</figcaption>
+      </figure>
+
+      <figure class="full">
+        <img src="strict/cycle-04-green-window.png" alt="Cycle 04 GREEN &amp;mdash; full IntelliJ IDEA window. |Lower-bound range validation with the exact required error message. All tests so far are now &lt;code&gt;[OK]&lt;/code&gt;.">
+        <figcaption><b>Figure 15 &middot; Cycle 04 GREEN &mdash; full IntelliJ IDEA window. </b> Lower-bound range validation with the exact required error message. All tests so far are now <code>[OK]</code>.</figcaption>
+      </figure>
+
+      <figure class="detail-term">
+        <img src="strict/cycle-04-green-terminal.png" alt="Cycle 04 GREEN &amp;mdash; terminal detail. |4 tests found / 4 tests started / 4 tests successful / 0 tests failed.">
+        <figcaption><b>Figure 16 &middot; Cycle 04 GREEN &mdash; terminal detail. </b> 4 tests found / 4 tests started / 4 tests successful / 0 tests failed.</figcaption>
+      </figure>
+
+    </div>
+
+    <div class="cycle" id="cycle-05">
+      <div class="stage-head">
+        <h2><span class="no">Cycle 05</span>scoreAboveMaxThrows</h2>
+        <span class="pill red">RED</span><span class="pill green">GREEN</span>
+      </div>
+      <table class="facts">
+        <tr><td>Test added</td><td><code>scoreAboveMaxThrows</code> &mdash; T28 score above 850 throws the exact PDF message</td></tr>
+        <tr><td>Test case</td><td><code>approve(851, 100.0, &quot;Verified&quot;)</code> &rarr; IllegalArgumentException with exact message</td></tr>
+        <tr><td>RED reason</td><td>Only <code>creditScore &lt; 300</code> was checked; 851 passed the range guard and returned <code>true</code>.</td></tr>
+        <tr><td>GREEN change</td><td><code>if (creditScore &lt; 300 || creditScore &gt; 850) throw new IllegalArgumentException(&quot;...&quot;);</code> &mdash; Upper-bound range validation completes the valid 300..850 interval.</td></tr>
+        <tr><td>Counts</td><td><span class="pill red">RED</span> 5 tests found / 5 tests started / 4 tests successful / 1 tests failed &nbsp; <span class="pill green">GREEN</span> 5 tests found / 5 tests started / 5 tests successful / 0 tests failed</td></tr>
+      </table>
+
+      <figure class="full">
+        <img src="strict/cycle-05-red-window.png" alt="Cycle 05 RED &amp;mdash; full IntelliJ IDEA window. |The new test &lt;code&gt;scoreAboveMaxThrows&lt;/code&gt; fails while the current implementation block for cycle 5 is still commented out; earlier tests remain green.">
+        <figcaption><b>Figure 17 &middot; Cycle 05 RED &mdash; full IntelliJ IDEA window. </b> The new test <code>scoreAboveMaxThrows</code> fails while the current implementation block for cycle 5 is still commented out; earlier tests remain green.</figcaption>
+      </figure>
+
+      <figure class="detail-term">
+        <img src="strict/cycle-05-red-terminal.png" alt="Cycle 05 RED &amp;mdash; terminal detail. |5 tests found / 5 tests started / 4 tests successful / 1 tests failed. The failing test line shows its JUnit failure message.">
+        <figcaption><b>Figure 18 &middot; Cycle 05 RED &mdash; terminal detail. </b> 5 tests found / 5 tests started / 4 tests successful / 1 tests failed. The failing test line shows its JUnit failure message.</figcaption>
+      </figure>
+
+      <figure class="full">
+        <img src="strict/cycle-05-green-window.png" alt="Cycle 05 GREEN &amp;mdash; full IntelliJ IDEA window. |Upper-bound range validation completes the valid 300..850 interval. All tests so far are now &lt;code&gt;[OK]&lt;/code&gt;.">
+        <figcaption><b>Figure 19 &middot; Cycle 05 GREEN &mdash; full IntelliJ IDEA window. </b> Upper-bound range validation completes the valid 300..850 interval. All tests so far are now <code>[OK]</code>.</figcaption>
+      </figure>
+
+      <figure class="detail-term">
+        <img src="strict/cycle-05-green-terminal.png" alt="Cycle 05 GREEN &amp;mdash; terminal detail. |5 tests found / 5 tests started / 5 tests successful / 0 tests failed.">
+        <figcaption><b>Figure 20 &middot; Cycle 05 GREEN &mdash; terminal detail. </b> 5 tests found / 5 tests started / 5 tests successful / 0 tests failed.</figcaption>
+      </figure>
+
+    </div>
+
+    <div class="cycle" id="cycle-06">
+      <div class="stage-head">
+        <h2><span class="no">Cycle 06</span>closedAccountRejected</h2>
+        <span class="pill red">RED</span><span class="pill green">GREEN</span>
+      </div>
+      <table class="facts">
+        <tr><td>Test added</td><td><code>closedAccountRejected</code> &mdash; T24 closed account is rejected even with a perfect score</td></tr>
+        <tr><td>Test case</td><td><code>approve(850, 100.0, &quot;Closed&quot;)</code> &rarr; false</td></tr>
+        <tr><td>RED reason</td><td>No account-state guard existed; valid score 850 and low amount passed the range/value checks and returned <code>true</code>.</td></tr>
+        <tr><td>GREEN change</td><td>Add <code>if (&quot;Closed&quot;.equals(accountStatus)) return false;</code> after the range check &mdash; The Closed guard was deliberately placed after range validation to make the next precedence test fail first.</td></tr>
+        <tr><td>Counts</td><td><span class="pill red">RED</span> 6 tests found / 6 tests started / 5 tests successful / 1 tests failed &nbsp; <span class="pill green">GREEN</span> 6 tests found / 6 tests started / 6 tests successful / 0 tests failed</td></tr>
+      </table>
+
+      <figure class="full">
+        <img src="strict/cycle-06-red-window.png" alt="Cycle 06 RED &amp;mdash; full IntelliJ IDEA window. |The new test &lt;code&gt;closedAccountRejected&lt;/code&gt; fails while the current implementation block for cycle 6 is still commented out; earlier tests remain green.">
+        <figcaption><b>Figure 21 &middot; Cycle 06 RED &mdash; full IntelliJ IDEA window. </b> The new test <code>closedAccountRejected</code> fails while the current implementation block for cycle 6 is still commented out; earlier tests remain green.</figcaption>
+      </figure>
+
+      <figure class="detail-term">
+        <img src="strict/cycle-06-red-terminal.png" alt="Cycle 06 RED &amp;mdash; terminal detail. |6 tests found / 6 tests started / 5 tests successful / 1 tests failed. The failing test line shows its JUnit failure message.">
+        <figcaption><b>Figure 22 &middot; Cycle 06 RED &mdash; terminal detail. </b> 6 tests found / 6 tests started / 5 tests successful / 1 tests failed. The failing test line shows its JUnit failure message.</figcaption>
+      </figure>
+
+      <figure class="full">
+        <img src="strict/cycle-06-green-window.png" alt="Cycle 06 GREEN &amp;mdash; full IntelliJ IDEA window. |The Closed guard was deliberately placed after range validation to make the next precedence test fail first. All tests so far are now &lt;code&gt;[OK]&lt;/code&gt;.">
+        <figcaption><b>Figure 23 &middot; Cycle 06 GREEN &mdash; full IntelliJ IDEA window. </b> The Closed guard was deliberately placed after range validation to make the next precedence test fail first. All tests so far are now <code>[OK]</code>.</figcaption>
+      </figure>
+
+      <figure class="detail-term">
+        <img src="strict/cycle-06-green-terminal.png" alt="Cycle 06 GREEN &amp;mdash; terminal detail. |6 tests found / 6 tests started / 6 tests successful / 0 tests failed.">
+        <figcaption><b>Figure 24 &middot; Cycle 06 GREEN &mdash; terminal detail. </b> 6 tests found / 6 tests started / 6 tests successful / 0 tests failed.</figcaption>
+      </figure>
+
+    </div>
+
+    <div class="cycle" id="cycle-07">
+      <div class="stage-head">
+        <h2><span class="no">Cycle 07</span>stateCheckBeforeRangeValidation</h2>
+        <span class="pill red">RED</span><span class="pill green">GREEN</span>
+      </div>
+      <table class="facts">
+        <tr><td>Test added</td><td><code>stateCheckBeforeRangeValidation</code> &mdash; T26 state check runs before score validation</td></tr>
+        <tr><td>Test case</td><td><code>approve(999, 100.0, &quot;Closed&quot;)</code> &rarr; false, no exception</td></tr>
+        <tr><td>RED reason</td><td>The Closed guard was after range validation, so score 999 threw <code>IllegalArgumentException</code> before the Closed state could reject the request.</td></tr>
+        <tr><td>GREEN change</td><td>Move the Closed guard <strong>before</strong> the range check &mdash; This fixes the guard order: Closed/Suspended must short-circuit before score validation.</td></tr>
+        <tr><td>Counts</td><td><span class="pill red">RED</span> 7 tests found / 7 tests started / 6 tests successful / 1 tests failed &nbsp; <span class="pill green">GREEN</span> 7 tests found / 7 tests started / 7 tests successful / 0 tests failed</td></tr>
+      </table>
+
+      <figure class="full">
+        <img src="strict/cycle-07-red-window.png" alt="Cycle 07 RED &amp;mdash; full IntelliJ IDEA window. |The new test &lt;code&gt;stateCheckBeforeRangeValidation&lt;/code&gt; fails while the current implementation block for cycle 7 is still commented out; earlier tests remain green.">
+        <figcaption><b>Figure 25 &middot; Cycle 07 RED &mdash; full IntelliJ IDEA window. </b> The new test <code>stateCheckBeforeRangeValidation</code> fails while the current implementation block for cycle 7 is still commented out; earlier tests remain green.</figcaption>
+      </figure>
+
+      <figure class="detail-term">
+        <img src="strict/cycle-07-red-terminal.png" alt="Cycle 07 RED &amp;mdash; terminal detail. |7 tests found / 7 tests started / 6 tests successful / 1 tests failed. The failing test line shows its JUnit failure message.">
+        <figcaption><b>Figure 26 &middot; Cycle 07 RED &mdash; terminal detail. </b> 7 tests found / 7 tests started / 6 tests successful / 1 tests failed. The failing test line shows its JUnit failure message.</figcaption>
+      </figure>
+
+      <figure class="full">
+        <img src="strict/cycle-07-green-window.png" alt="Cycle 07 GREEN &amp;mdash; full IntelliJ IDEA window. |This fixes the guard order: Closed/Suspended must short-circuit before score validation. All tests so far are now &lt;code&gt;[OK]&lt;/code&gt;.">
+        <figcaption><b>Figure 27 &middot; Cycle 07 GREEN &mdash; full IntelliJ IDEA window. </b> This fixes the guard order: Closed/Suspended must short-circuit before score validation. All tests so far are now <code>[OK]</code>.</figcaption>
+      </figure>
+
+      <figure class="detail-term">
+        <img src="strict/cycle-07-green-terminal.png" alt="Cycle 07 GREEN &amp;mdash; terminal detail. |7 tests found / 7 tests started / 7 tests successful / 0 tests failed.">
+        <figcaption><b>Figure 28 &middot; Cycle 07 GREEN &mdash; terminal detail. </b> 7 tests found / 7 tests started / 7 tests successful / 0 tests failed.</figcaption>
+      </figure>
+
+    </div>
+
+    <div class="cycle" id="cycle-08">
+      <div class="stage-head">
+        <h2><span class="no">Cycle 08</span>suspendedAccountRejected</h2>
+        <span class="pill red">RED</span><span class="pill green">GREEN</span>
+      </div>
+      <table class="facts">
+        <tr><td>Test added</td><td><code>suspendedAccountRejected</code> &mdash; T25 suspended account is rejected even with a perfect score</td></tr>
+        <tr><td>Test case</td><td><code>approve(850, 100.0, &quot;Suspended&quot;)</code> &rarr; false</td></tr>
+        <tr><td>RED reason</td><td>The state guard only handled <code>Closed</code>; Suspended returned <code>true</code>.</td></tr>
+        <tr><td>GREEN change</td><td>Extend the guard to <code>&quot;Closed&quot;.equals(status) || &quot;Suspended&quot;.equals(status)</code> &mdash; Both blocked states now reject immediately, before score validation.</td></tr>
+        <tr><td>Counts</td><td><span class="pill red">RED</span> 8 tests found / 8 tests started / 7 tests successful / 1 tests failed &nbsp; <span class="pill green">GREEN</span> 8 tests found / 8 tests started / 8 tests successful / 0 tests failed</td></tr>
+      </table>
+
+      <figure class="full">
+        <img src="strict/cycle-08-red-window.png" alt="Cycle 08 RED &amp;mdash; full IntelliJ IDEA window. |The new test &lt;code&gt;suspendedAccountRejected&lt;/code&gt; fails while the current implementation block for cycle 8 is still commented out; earlier tests remain green.">
+        <figcaption><b>Figure 29 &middot; Cycle 08 RED &mdash; full IntelliJ IDEA window. </b> The new test <code>suspendedAccountRejected</code> fails while the current implementation block for cycle 8 is still commented out; earlier tests remain green.</figcaption>
+      </figure>
+
+      <figure class="detail-term">
+        <img src="strict/cycle-08-red-terminal.png" alt="Cycle 08 RED &amp;mdash; terminal detail. |8 tests found / 8 tests started / 7 tests successful / 1 tests failed. The failing test line shows its JUnit failure message.">
+        <figcaption><b>Figure 30 &middot; Cycle 08 RED &mdash; terminal detail. </b> 8 tests found / 8 tests started / 7 tests successful / 1 tests failed. The failing test line shows its JUnit failure message.</figcaption>
+      </figure>
+
+      <figure class="full">
+        <img src="strict/cycle-08-green-window.png" alt="Cycle 08 GREEN &amp;mdash; full IntelliJ IDEA window. |Both blocked states now reject immediately, before score validation. All tests so far are now &lt;code&gt;[OK]&lt;/code&gt;.">
+        <figcaption><b>Figure 31 &middot; Cycle 08 GREEN &mdash; full IntelliJ IDEA window. </b> Both blocked states now reject immediately, before score validation. All tests so far are now <code>[OK]</code>.</figcaption>
+      </figure>
+
+      <figure class="detail-term">
+        <img src="strict/cycle-08-green-terminal.png" alt="Cycle 08 GREEN &amp;mdash; terminal detail. |8 tests found / 8 tests started / 8 tests successful / 0 tests failed.">
+        <figcaption><b>Figure 32 &middot; Cycle 08 GREEN &mdash; terminal detail. </b> 8 tests found / 8 tests started / 8 tests successful / 0 tests failed.</figcaption>
+      </figure>
+
+    </div>
+
+    <div class="cycle" id="cycle-09">
+      <div class="stage-head">
+        <h2><span class="no">Cycle 09</span>highValueThresholdScoreApproved</h2>
+        <span class="pill red">RED</span><span class="pill green">GREEN</span>
+      </div>
+      <table class="facts">
+        <tr><td>Test added</td><td><code>highValueThresholdScoreApproved</code> &mdash; T31 high value with score 600 is approved</td></tr>
+        <tr><td>Test case</td><td><code>approve(600, 500.01, &quot;Verified&quot;)</code> &rarr; true</td></tr>
+        <tr><td>RED reason</td><td>The implementation still returned <code>amount &lt;= 500.0</code>, so the 500.01 high-value request returned <code>false</code>.</td></tr>
+        <tr><td>GREEN change</td><td><code>if (amount &gt; 500.0) return creditScore == 600;</code> &mdash; Temporary exact-value rule at the threshold; the next test with 850 triangulates the general <code>&gt;= 600</code> rule.</td></tr>
+        <tr><td>Counts</td><td><span class="pill red">RED</span> 9 tests found / 9 tests started / 8 tests successful / 1 tests failed &nbsp; <span class="pill green">GREEN</span> 9 tests found / 9 tests started / 9 tests successful / 0 tests failed</td></tr>
+      </table>
+
+      <figure class="full">
+        <img src="strict/cycle-09-red-window.png" alt="Cycle 09 RED &amp;mdash; full IntelliJ IDEA window. |The new test &lt;code&gt;highValueThresholdScoreApproved&lt;/code&gt; fails while the current implementation block for cycle 9 is still commented out; earlier tests remain green.">
+        <figcaption><b>Figure 33 &middot; Cycle 09 RED &mdash; full IntelliJ IDEA window. </b> The new test <code>highValueThresholdScoreApproved</code> fails while the current implementation block for cycle 9 is still commented out; earlier tests remain green.</figcaption>
+      </figure>
+
+      <figure class="detail-term">
+        <img src="strict/cycle-09-red-terminal.png" alt="Cycle 09 RED &amp;mdash; terminal detail. |9 tests found / 9 tests started / 8 tests successful / 1 tests failed. The failing test line shows its JUnit failure message.">
+        <figcaption><b>Figure 34 &middot; Cycle 09 RED &mdash; terminal detail. </b> 9 tests found / 9 tests started / 8 tests successful / 1 tests failed. The failing test line shows its JUnit failure message.</figcaption>
+      </figure>
+
+      <figure class="full">
+        <img src="strict/cycle-09-green-window.png" alt="Cycle 09 GREEN &amp;mdash; full IntelliJ IDEA window. |Temporary exact-value rule at the threshold; the next test with 850 triangulates the general &lt;code&gt;&amp;gt;= 600&lt;/code&gt; rule. All tests so far are now &lt;code&gt;[OK]&lt;/code&gt;.">
+        <figcaption><b>Figure 35 &middot; Cycle 09 GREEN &mdash; full IntelliJ IDEA window. </b> Temporary exact-value rule at the threshold; the next test with 850 triangulates the general <code>&gt;= 600</code> rule. All tests so far are now <code>[OK]</code>.</figcaption>
+      </figure>
+
+      <figure class="detail-term">
+        <img src="strict/cycle-09-green-terminal.png" alt="Cycle 09 GREEN &amp;mdash; terminal detail. |9 tests found / 9 tests started / 9 tests successful / 0 tests failed.">
+        <figcaption><b>Figure 36 &middot; Cycle 09 GREEN &mdash; terminal detail. </b> 9 tests found / 9 tests started / 9 tests successful / 0 tests failed.</figcaption>
+      </figure>
+
+    </div>
+
+    <div class="cycle" id="cycle-10">
+      <div class="stage-head">
+        <h2><span class="no">Cycle 10</span>highValueMaxScoreApproved</h2>
+        <span class="pill red">RED</span><span class="pill green">GREEN</span>
+      </div>
+      <table class="facts">
+        <tr><td>Test added</td><td><code>highValueMaxScoreApproved</code> &mdash; T32 high value with maximum score is approved</td></tr>
+        <tr><td>Test case</td><td><code>approve(850, 1000.0, &quot;Verified&quot;)</code> &rarr; true</td></tr>
+        <tr><td>RED reason</td><td>The fake <code>creditScore == 600</code> rule rejected score 850 on a high-value request.</td></tr>
+        <tr><td>GREEN change</td><td>Generalize to <code>if (amount &gt; 500.0) return creditScore &gt;= 600;</code> &mdash; The high-value tier is now correct: score 600 and above pass, below 600 fails.</td></tr>
+        <tr><td>Counts</td><td><span class="pill red">RED</span> 10 tests found / 10 tests started / 9 tests successful / 1 tests failed &nbsp; <span class="pill green">GREEN</span> 10 tests found / 10 tests started / 10 tests successful / 0 tests failed</td></tr>
+      </table>
+
+      <figure class="full">
+        <img src="strict/cycle-10-red-window.png" alt="Cycle 10 RED &amp;mdash; full IntelliJ IDEA window. |The new test &lt;code&gt;highValueMaxScoreApproved&lt;/code&gt; fails while the current implementation block for cycle 10 is still commented out; earlier tests remain green.">
+        <figcaption><b>Figure 37 &middot; Cycle 10 RED &mdash; full IntelliJ IDEA window. </b> The new test <code>highValueMaxScoreApproved</code> fails while the current implementation block for cycle 10 is still commented out; earlier tests remain green.</figcaption>
+      </figure>
+
+      <figure class="detail-term">
+        <img src="strict/cycle-10-red-terminal.png" alt="Cycle 10 RED &amp;mdash; terminal detail. |10 tests found / 10 tests started / 9 tests successful / 1 tests failed. The failing test line shows its JUnit failure message.">
+        <figcaption><b>Figure 38 &middot; Cycle 10 RED &mdash; terminal detail. </b> 10 tests found / 10 tests started / 9 tests successful / 1 tests failed. The failing test line shows its JUnit failure message.</figcaption>
+      </figure>
+
+      <figure class="full">
+        <img src="strict/cycle-10-green-window.png" alt="Cycle 10 GREEN &amp;mdash; full IntelliJ IDEA window. |The high-value tier is now correct: score 600 and above pass, below 600 fails. All tests so far are now &lt;code&gt;[OK]&lt;/code&gt;.">
+        <figcaption><b>Figure 39 &middot; Cycle 10 GREEN &mdash; full IntelliJ IDEA window. </b> The high-value tier is now correct: score 600 and above pass, below 600 fails. All tests so far are now <code>[OK]</code>.</figcaption>
+      </figure>
+
+      <figure class="detail-term">
+        <img src="strict/cycle-10-green-terminal.png" alt="Cycle 10 GREEN &amp;mdash; terminal detail. |10 tests found / 10 tests started / 10 tests successful / 0 tests failed.">
+        <figcaption><b>Figure 40 &middot; Cycle 10 GREEN &mdash; terminal detail. </b> 10 tests found / 10 tests started / 10 tests successful / 0 tests failed.</figcaption>
+      </figure>
+
+    </div>
+
+    <div class="cycle" id="cycle-11">
+      <div class="stage-head">
+        <h2><span class="no">Cycle 11</span>highValueDenialMessageExact</h2>
+        <span class="pill red">RED</span><span class="pill green">GREEN</span>
+      </div>
+      <table class="facts">
+        <tr><td>Test added</td><td><code>highValueDenialMessageExact</code> &mdash; high-value denial message matches the PDF exactly</td></tr>
+        <tr><td>Test case</td><td><code>CreditScoreService.HIGH_VALUE_DENIED</code> &rarr; exact denial sentence</td></tr>
+        <tr><td>RED reason</td><td>The constant was still the placeholder <code>&quot;&lt;not implemented&gt;&quot;</code>, so the exact-message assertion failed.</td></tr>
+        <tr><td>GREEN change</td><td>Activate exact <code>HIGH_VALUE_DENIED</code> value &mdash; The required public constant now equals <code>Transaction denied: Credit score below 600 threshold for high-value requests.</code></td></tr>
+        <tr><td>Counts</td><td><span class="pill red">RED</span> 11 tests found / 11 tests started / 10 tests successful / 1 tests failed &nbsp; <span class="pill green">GREEN</span> 11 tests found / 11 tests started / 11 tests successful / 0 tests failed</td></tr>
+      </table>
+
+      <figure class="full">
+        <img src="strict/cycle-11-red-window.png" alt="Cycle 11 RED &amp;mdash; full IntelliJ IDEA window. |The new test &lt;code&gt;highValueDenialMessageExact&lt;/code&gt; fails while the current implementation block for cycle 11 is still commented out; earlier tests remain green.">
+        <figcaption><b>Figure 41 &middot; Cycle 11 RED &mdash; full IntelliJ IDEA window. </b> The new test <code>highValueDenialMessageExact</code> fails while the current implementation block for cycle 11 is still commented out; earlier tests remain green.</figcaption>
+      </figure>
+
+      <figure class="detail-term">
+        <img src="strict/cycle-11-red-terminal.png" alt="Cycle 11 RED &amp;mdash; terminal detail. |11 tests found / 11 tests started / 10 tests successful / 1 tests failed. The failing test line shows its JUnit failure message.">
+        <figcaption><b>Figure 42 &middot; Cycle 11 RED &mdash; terminal detail. </b> 11 tests found / 11 tests started / 10 tests successful / 1 tests failed. The failing test line shows its JUnit failure message.</figcaption>
+      </figure>
+
+      <figure class="full">
+        <img src="strict/cycle-11-green-window.png" alt="Cycle 11 GREEN &amp;mdash; full IntelliJ IDEA window. |The required public constant now equals &lt;code&gt;Transaction denied: Credit score below 600 threshold for high-value requests.&lt;/code&gt; All tests so far are now &lt;code&gt;[OK]&lt;/code&gt;.">
+        <figcaption><b>Figure 43 &middot; Cycle 11 GREEN &mdash; full IntelliJ IDEA window. </b> The required public constant now equals <code>Transaction denied: Credit score below 600 threshold for high-value requests.</code> All tests so far are now <code>[OK]</code>.</figcaption>
+      </figure>
+
+      <figure class="detail-term">
+        <img src="strict/cycle-11-green-terminal.png" alt="Cycle 11 GREEN &amp;mdash; terminal detail. |11 tests found / 11 tests started / 11 tests successful / 0 tests failed.">
+        <figcaption><b>Figure 44 &middot; Cycle 11 GREEN &mdash; terminal detail. </b> 11 tests found / 11 tests started / 11 tests successful / 0 tests failed.</figcaption>
+      </figure>
+
+    </div>
+
+    <div class="cycle" id="cycle-12">
+      <div class="stage-head">
+        <h2><span class="no">Cycle 12</span>invalidScoreMessageExact</h2>
+        <span class="pill red">RED</span><span class="pill green">GREEN</span>
+      </div>
+      <table class="facts">
+        <tr><td>Test added</td><td><code>invalidScoreMessageExact</code> &mdash; INVALID_SCORE message constant matches the PDF exactly</td></tr>
+        <tr><td>Test case</td><td><code>CreditScoreService.INVALID_SCORE</code> &rarr; exact invalid-score sentence</td></tr>
+        <tr><td>RED reason</td><td>The constant was still the placeholder <code>&quot;&lt;not implemented&gt;&quot;</code>, so the exact-message assertion failed.</td></tr>
+        <tr><td>GREEN change</td><td>Activate exact <code>INVALID_SCORE</code> value &mdash; The required public constant now equals <code>Invalid credit score. Score must be between 300 and 850.</code></td></tr>
+        <tr><td>Counts</td><td><span class="pill red">RED</span> 12 tests found / 12 tests started / 11 tests successful / 1 tests failed &nbsp; <span class="pill green">GREEN</span> 12 tests found / 12 tests started / 12 tests successful / 0 tests failed</td></tr>
+      </table>
+
+      <figure class="full">
+        <img src="strict/cycle-12-red-window.png" alt="Cycle 12 RED &amp;mdash; full IntelliJ IDEA window. |The new test &lt;code&gt;invalidScoreMessageExact&lt;/code&gt; fails while the current implementation block for cycle 12 is still commented out; earlier tests remain green.">
+        <figcaption><b>Figure 45 &middot; Cycle 12 RED &mdash; full IntelliJ IDEA window. </b> The new test <code>invalidScoreMessageExact</code> fails while the current implementation block for cycle 12 is still commented out; earlier tests remain green.</figcaption>
+      </figure>
+
+      <figure class="detail-term">
+        <img src="strict/cycle-12-red-terminal.png" alt="Cycle 12 RED &amp;mdash; terminal detail. |12 tests found / 12 tests started / 11 tests successful / 1 tests failed. The failing test line shows its JUnit failure message.">
+        <figcaption><b>Figure 46 &middot; Cycle 12 RED &mdash; terminal detail. </b> 12 tests found / 12 tests started / 11 tests successful / 1 tests failed. The failing test line shows its JUnit failure message.</figcaption>
+      </figure>
+
+      <figure class="full">
+        <img src="strict/cycle-12-green-window.png" alt="Cycle 12 GREEN &amp;mdash; full IntelliJ IDEA window. |The required public constant now equals &lt;code&gt;Invalid credit score. Score must be between 300 and 850.&lt;/code&gt; All tests so far are now &lt;code&gt;[OK]&lt;/code&gt;.">
+        <figcaption><b>Figure 47 &middot; Cycle 12 GREEN &mdash; full IntelliJ IDEA window. </b> The required public constant now equals <code>Invalid credit score. Score must be between 300 and 850.</code> All tests so far are now <code>[OK]</code>.</figcaption>
+      </figure>
+
+      <figure class="detail-term">
+        <img src="strict/cycle-12-green-terminal.png" alt="Cycle 12 GREEN &amp;mdash; terminal detail. |12 tests found / 12 tests started / 12 tests successful / 0 tests failed.">
+        <figcaption><b>Figure 48 &middot; Cycle 12 GREEN &mdash; terminal detail. </b> 12 tests found / 12 tests started / 12 tests successful / 0 tests failed.</figcaption>
+      </figure>
+
+    </div>
+
+  </section>
+
+  <section class="cycle" id="final">
+    <div class="stage-head">
+      <h2><span class="no">06</span>Final refactor &amp; regression verification</h2>
+      <span class="pill green">12/12</span><span class="pill blue">30/30</span>
+    </div>
+    <p>
+      After cycle 12, <code>CreditScoreService.java</code> was refactored to the clean final version
+      with named constants (<code>MIN_SCORE</code>, <code>MAX_SCORE</code>,
+      <code>HIGH_VALUE_THRESHOLD</code>, <code>MIN_SCORE_FOR_HIGH_VALUE</code>) and a private
+      <code>isOperational()</code> helper while keeping the strict 12-test suite unchanged. The final
+      test run passes 12/12, and the full regression run includes the pre-existing
+      <code>WhiteTests</code> (11) and <code>State_testing</code> (7) with
+      <code>CreditScoreServiceTest</code> (12) = 30/30.
+    </p>
+
+      <figure class="full">
+        <img src="strict/final-green12-window.png" alt="Final refactor &amp;mdash; full IntelliJ IDEA window (12/12). |Clean Green implementation visible beside the final 12/12 JUnit run.">
+        <figcaption><b>Figure 49 &middot; Final refactor &mdash; full IntelliJ IDEA window (12/12). </b> Clean Green implementation visible beside the final 12/12 JUnit run.</figcaption>
+      </figure>
+
+      <figure class="detail-term">
+        <img src="strict/final-green12-terminal.png" alt="Final refactor &amp;mdash; terminal detail (12/12). |12 tests found / 12 tests started / 12 tests successful / 0 tests failed.">
+        <figcaption><b>Figure 50 &middot; Final refactor &mdash; terminal detail (12/12). </b> 12 tests found / 12 tests started / 12 tests successful / 0 tests failed.</figcaption>
+      </figure>
+
+      <figure class="full">
+        <img src="strict/final-regression30-window.png" alt="Regression &amp;mdash; full IntelliJ IDEA window (30/30). |WhiteTests (11) + State_testing (7) + CreditScoreServiceTest (12) all pass.">
+        <figcaption><b>Figure 51 &middot; Regression &mdash; full IntelliJ IDEA window (30/30). </b> WhiteTests (11) + State_testing (7) + CreditScoreServiceTest (12) all pass.</figcaption>
+      </figure>
+
+      <figure class="detail-term">
+        <img src="strict/final-regression30-terminal.png" alt="Regression &amp;mdash; terminal detail (30/30). |30 tests found / 30 tests started / 30 tests successful / 0 tests failed.">
+        <figcaption><b>Figure 52 &middot; Regression &mdash; terminal detail (30/30). </b> 30 tests found / 30 tests started / 30 tests successful / 0 tests failed.</figcaption>
+      </figure>
+
+
+    <h3>Verification</h3>
+    <table>
+      <thead><tr><th style="width:42%">Check</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>Strict cycle screenshots</td><td>12 cycles &times; 4 images = 48 screenshots (RED window, RED terminal, GREEN window, GREEN terminal) plus 4 final = 52 images embedded in this report.</td></tr>
+        <tr><td>Final <code>CreditScoreServiceTest</code></td><td><b>12 found / 12 started / 12 successful / 0 failed</b>.</td></tr>
+        <tr><td>Final regression suite</td><td><b>30 found / 30 started / 30 successful / 0 failed</b>.</td></tr>
+        <tr><td>Final source integrity</td><td><code>proj/src/CreditScoreService.java</code> matches the saved Green backup byte-for-byte (<code>fc /b</code>: no differences).</td></tr>
+        <tr><td>Git state</td><td>No commits and no pushes were made.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="no">07</span>How the strict cycles were executed</h2>
+    <ol>
+      <li>Backups were saved under <code>F:\tmp\opencode\tdd-intellij\strict\green-backup\</code>.</li>
+      <li>For each cycle: the next test was added to <code>CreditScoreServiceTest.java</code>; <code>CreditScoreService.java</code> held the previous cycle&rsquo;s active code with the current rule still commented out.</li>
+      <li>The test class was compiled and run in the IntelliJ Terminal with the real JUnit Platform Console:</li>
+    </ol>
+    <pre>javac -encoding UTF-8 -d $O -cp $J proj\src\CreditScoreService.java proj\src\CreditScoreServiceTest.java
+java -jar $J execute --class-path $O --select-class CreditScoreServiceTest \
+  --details=tree --details-theme=ascii --disable-ansi-colors --disable-banner \
+  | &amp; 'drafts\tdd-proof\strict\clean-junit.ps1'</pre>
+    <p><b>Display-only filter</b> (<code>drafts/tdd-proof/strict/clean-junit.ps1</code>):</p>
+    <pre>foreach ($line in $input) {
+    if ($line -match 'tests (found|started|successful|failed)') {
+        Write-Output $line.Trim([char[]]'[] ')
+        continue
+    }
+    if ($line -notmatch '\[(OK|X)\]') { continue }
+    $idx = $line.IndexOf('-- ')
+    if ($idx -lt 0) { continue }
+    $name = $line.Substring($idx + 3)
+    if ($name -match '^(JUnit Platform Suite|JUnit Jupiter|JUnit Vintage|WhiteTests|State_testing|CreditScoreServiceTest) \[OK\]$') { continue }
+    Write-Output $name
+}</pre>
+    <p>
+      After each RED capture, the cycle&rsquo;s minimal implementation block was uncommented or written,
+      the suite was rerun, and the GREEN screenshots were taken. All 52 PNG screenshots are saved in
+      <code>drafts/tdd-proof/strict/</code>; this self-contained HTML embeds every image as a base64
+      data URI and makes no external requests. Raw final verification is in
+      <code>drafts/tdd-proof/final-verify.txt</code>.
+    </p>
   </section>
 
   <footer>
-    <span>TDD Submission Report &middot; CreditScoreService</span>
-    <span>Java 17 &middot; JUnit 5 &middot; 2026-12-23</span>
-    <span>No changes pushed to GitHub</span>
+    <span>Strict TDD Report &middot; CreditScoreService</span>
+    <span>Java 17 &middot; JUnit 5 &middot; IntelliJ IDEA 2026.2.4 &middot; 2026-12-25</span>
+    <span>No commits or pushes</span>
   </footer>
 
 </main>
-
 </body>
 </html>

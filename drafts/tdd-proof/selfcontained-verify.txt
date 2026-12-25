@@ -1,13 +1,71 @@
-page title: TDD Submission Report - CreditScoreService
+page title: Strict TDD Report - CreditScoreService
 console errors: 0
 page errors: 0
-images found: 5
-  [img] data:image/png;base64,iVBORw0K... -> 1233x839
-  [img] data:image/png;base64,iVBORw0K... -> 1233x839
-  [img] data:image/png;base64,iVBORw0K... -> 1233x839
-  [img] data:image/png;base64,iVBORw0K... -> 1233x839
-  [img] data:image/png;base64,iVBORw0K... -> 1233x839
+images found: 52
+  [img] data:image/png;base64,iVBORw0K... -> 1936x1066
+  [img] data:image/png;base64,iVBORw0K... -> 1029x983
+  [img] data:image/png;base64,iVBORw0K... -> 1936x1066
+  [img] data:image/png;base64,iVBORw0K... -> 1029x983
+  [img] data:image/png;base64,iVBORw0K... -> 1936x1066
+  [img] data:image/png;base64,iVBORw0K... -> 1029x983
+  [img] data:image/png;base64,iVBORw0K... -> 1936x1066
+  [img] data:image/png;base64,iVBORw0K... -> 1029x983
+  [img] data:image/png;base64,iVBORw0K... -> 1936x1066
+  [img] data:image/png;base64,iVBORw0K... -> 1029x983
+  [img] data:image/png;base64,iVBORw0K... -> 1936x1066
+  [img] data:image/png;base64,iVBORw0K... -> 1029x983
+  [img] data:image/png;base64,iVBORw0K... -> 1936x1066
+  [img] data:image/png;base64,iVBORw0K... -> 1029x983
+  [img] data:image/png;base64,iVBORw0K... -> 1936x1066
+  [img] data:image/png;base64,iVBORw0K... -> 1029x983
+  [img] data:image/png;base64,iVBORw0K... -> 1936x1066
+  [img] data:image/png;base64,iVBORw0K... -> 1029x983
+  [img] data:image/png;base64,iVBORw0K... -> 1936x1066
+  [img] data:image/png;base64,iVBORw0K... -> 1029x983
+  [img] data:image/png;base64,iVBORw0K... -> 1936x1066
+  [img] data:image/png;base64,iVBORw0K... -> 1029x983
+  [img] data:image/png;base64,iVBORw0K... -> 1936x1066
+  [img] data:image/png;base64,iVBORw0K... -> 1029x983
+  [img] data:image/png;base64,iVBORw0K... -> 1936x1066
+  [img] data:image/png;base64,iVBORw0K... -> 1029x983
+  [img] data:image/png;base64,iVBORw0K... -> 1936x1066
+  [img] data:image/png;base64,iVBORw0K... -> 1029x983
+  [img] data:image/png;base64,iVBORw0K... -> 1936x1066
+  [img] data:image/png;base64,iVBORw0K... -> 1029x983
+  [img] data:image/png;base64,iVBORw0K... -> 1936x1066
+  [img] data:image/png;base64,iVBORw0K... -> 1029x983
+  [img] data:image/png;base64,iVBORw0K... -> 1936x1066
+  [img] data:image/png;base64,iVBORw0K... -> 1029x983
+  [img] data:image/png;base64,iVBORw0K... -> 1936x1066
+  [img] data:image/png;base64,iVBORw0K... -> 1029x983
+  [img] data:image/png;base64,iVBORw0K... -> 1936x1066
+  [img] data:image/png;base64,iVBORw0K... -> 1029x983
+  [img] data:image/png;base64,iVBORw0K... -> 1936x1066
+  [img] data:image/png;base64,iVBORw0K... -> 1029x983
+  [img] data:image/png;base64,iVBORw0K... -> 1936x1066
+  [img] data:image/png;base64,iVBORw0K... -> 1029x983
+  [img] data:image/png;base64,iVBORw0K... -> 1936x1066
+  [img] data:image/png;base64,iVBORw0K... -> 1029x983
+  [img] data:image/png;base64,iVBORw0K... -> 1936x1066
+  [img] data:image/png;base64,iVBORw0K... -> 1029x983
+  [img] data:image/png;base64,iVBORw0K... -> 1936x1066
+  [img] data:image/png;base64,iVBORw0K... -> 1029x983
+  [img] data:image/png;base64,iVBORw0K... -> 1936x1066
+  [img] data:image/png;base64,iVBORw0K... -> 1029x983
+  [img] data:image/png;base64,iVBORw0K... -> 1936x1066
+  [img] data:image/png;base64,iVBORw0K... -> 1029x983
 missing images: 0
 external requests: 0
 failed requests: 0
-RESULT: PASS - 0 console errors, 0 missing images
+data URIs: 52
+external URL attributes: 0
+RESULT: PASS - 0 console errors, 0 missing images, 0 external requests
+
+--- PDF ---
+pdf file: drafts/tdd-proof/TDD-SUBMISSION-REPORT.pdf
+pdf bytes: 6565823
+pdf pages: 57
+pdf page size: 595.0 x 841.9 (A4)
+pdf embedded images: 52
+pdf missing key text: none
+PDF RESULT: PASS

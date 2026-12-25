@@ -1,12 +1,60 @@
-page title: TDD Submission Report - CreditScoreService
+page title: Strict TDD Report - CreditScoreService
 console errors: 0
 page errors: 0
-images found: 4
-  [img] screenshots/red-terminal.png -> 2004x1638
-  [img] screenshots/green-terminal.png -> 2004x1130
-  [img] screenshots/regression-terminal.png -> 2004x1130
-  [img] screenshots/intellij-blocked.png -> 1400x1000
+images found: 52
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-01-red-window.png -> 1936x1066
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-01-red-terminal.png -> 1029x983
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-01-green-window.png -> 1936x1066
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-01-green-terminal.png -> 1029x983
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-02-red-window.png -> 1936x1066
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-02-red-terminal.png -> 1029x983
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-02-green-window.png -> 1936x1066
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-02-green-terminal.png -> 1029x983
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-03-red-window.png -> 1936x1066
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-03-red-terminal.png -> 1029x983
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-03-green-window.png -> 1936x1066
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-03-green-terminal.png -> 1029x983
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-04-red-window.png -> 1936x1066
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-04-red-terminal.png -> 1029x983
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-04-green-window.png -> 1936x1066
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-04-green-terminal.png -> 1029x983
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-05-red-window.png -> 1936x1066
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-05-red-terminal.png -> 1029x983
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-05-green-window.png -> 1936x1066
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-05-green-terminal.png -> 1029x983
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-06-red-window.png -> 1936x1066
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-06-red-terminal.png -> 1029x983
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-06-green-window.png -> 1936x1066
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-06-green-terminal.png -> 1029x983
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-07-red-window.png -> 1936x1066
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-07-red-terminal.png -> 1029x983
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-07-green-window.png -> 1936x1066
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-07-green-terminal.png -> 1029x983
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-08-red-window.png -> 1936x1066
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-08-red-terminal.png -> 1029x983
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-08-green-window.png -> 1936x1066
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-08-green-terminal.png -> 1029x983
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-09-red-window.png -> 1936x1066
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-09-red-terminal.png -> 1029x983
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-09-green-window.png -> 1936x1066
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-09-green-terminal.png -> 1029x983
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-10-red-window.png -> 1936x1066
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-10-red-terminal.png -> 1029x983
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-10-green-window.png -> 1936x1066
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-10-green-terminal.png -> 1029x983
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-11-red-window.png -> 1936x1066
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-11-red-terminal.png -> 1029x983
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-11-green-window.png -> 1936x1066
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-11-green-terminal.png -> 1029x983
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-12-red-window.png -> 1936x1066
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-12-red-terminal.png -> 1029x983
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-12-green-window.png -> 1936x1066
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/cycle-12-green-terminal.png -> 1029x983
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/final-green12-window.png -> 1936x1066
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/final-green12-terminal.png -> 1029x983
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/final-regression30-window.png -> 1936x1066
+  [img] file:///C:/Users/Adham/orca/workspaces/software-testing-project/tdd-credit-score-impl/drafts/tdd-proof/strict/final-regression30-terminal.png -> 1029x983
 missing images: 0
 external requests: 0
 failed requests: 0
-RESULT: PASS - 0 console errors, 0 missing images
+RESULT: PASS - 0 console errors, 0 missing images, 0 external requests

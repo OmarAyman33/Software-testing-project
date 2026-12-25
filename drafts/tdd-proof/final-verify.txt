@@ -1,12 +1,20 @@
-# FINAL verification after restoring the real GREEN implementation
-$ javac ... CreditScoreService.java CreditScoreServiceTest.java
+﻿# FINAL verification after restoring the real GREEN implementation
+# date: 2026-12-24
+# test suite: strict TDD incremental suite (12 tests; duplicate boundary test replaced by invalidScoreMessageExact)
 
-$ java -jar junit ... --select-class CreditScoreServiceTest
+$ fc /b proj\src\CreditScoreService.java F:\tmp\opencode\tdd-intellij\CreditScoreService.green.java
+Comparing files PROJ\SRC\CreditScoreService.java and F:\TMP\OPENCODE\TDD-INTELLIJ\CREDITSCORESERVICE.GREEN.JAVA
+FC: no differences encountered
+
+$ javac -encoding UTF-8 -d F:\tmp\opencode\tdd-intellij\strict\final-cli\c12 -cp "$JUNIT" proj\src\CreditScoreService.java proj\src\CreditScoreServiceTest.java
+javac exit: 0
+
+$ java -jar "$JUNIT" execute --class-path F:\tmp\opencode\tdd-intellij\strict\final-cli\c12 --select-class CreditScoreServiceTest --details=summary --disable-ansi-colors
 
 Thanks for using JUnit! Support its development at https://junit.org/sponsoring
 
 
-Test run finished after 97 ms
+Test run finished after 100 ms
 [         4 containers found      ]
 [         0 containers skipped    ]
 [         4 containers started    ]
@@ -19,16 +27,17 @@ Test run finished after 97 ms
 [         0 tests aborted         ]
 [        12 tests successful      ]
 [         0 tests failed          ]
+java exit: 0
 
+$ javac -encoding UTF-8 -d F:\tmp\opencode\tdd-intellij\strict\final-cli\c30 -cp "$JUNIT" proj\src\BankingSystemCodePackage.java proj\src\WhiteTests.java proj\src\State_testing.java proj\src\CreditScoreService.java proj\src\CreditScoreServiceTest.java
+javac exit: 0
 
-$ javac ... BankingSystemCodePackage.java WhiteTests.java State_testing.java CreditScoreService.java CreditScoreServiceTest.java
-
-$ java -jar junit ... --select-class WhiteTests --select-class State_testing --select-class CreditScoreServiceTest
+$ java -jar "$JUNIT" execute --class-path F:\tmp\opencode\tdd-intellij\strict\final-cli\c30 --select-class WhiteTests --select-class State_testing --select-class CreditScoreServiceTest --details=summary --disable-ansi-colors
 
 Thanks for using JUnit! Support its development at https://junit.org/sponsoring
 
 
-Test run finished after 103 ms
+Test run finished after 125 ms
 [         6 containers found      ]
 [         0 containers skipped    ]
 [         6 containers started    ]
@@ -41,4 +50,4 @@ Test run finished after 103 ms
 [         0 tests aborted         ]
 [        30 tests successful      ]
 [         0 tests failed          ]
-
+java exit: 0
