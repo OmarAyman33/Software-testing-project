@@ -6,7 +6,10 @@ import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -22,7 +25,8 @@ public class WebServer {
     // In-memory sample data; resets every time the server restarts.
     private static final AccountService accountService = new AccountService();
     private static final ClientController controller = new ClientController(accountService);
-    private static final Map<String, String> ownerNames = new HashMap<>();
+    private static final Map<String, String> ownerNames = new LinkedHashMap<>(); // keeps table order
+    private static final List<String> auditLog = new ArrayList<>();
 
     static { // dummy data
         addAccount("ACC-1001", "John Doe", 1000, "Verified");
@@ -53,8 +57,7 @@ public class WebServer {
             switch (path) {
                 case "/login" -> handleLogin(ex, form);
                 case "/transaction" -> handleTransaction(ex, form);
-                // i still need to link the admin logic 
-                case "/admin/transition" -> redirect(ex, "/admin.html");
+                case "/admin/transition" -> handleAdminAction(ex, form);
                 default -> redirect(ex, "/login.html");
             }
             return;
@@ -68,6 +71,10 @@ public class WebServer {
         }
         if (page.equals("dashboard.html")) { // the dashboard is only reached by logging in
             redirect(ex, "/login.html");
+            return;
+        }
+        if (page.equals("admin.html")) {
+            sendAdmin(ex);
             return;
         }
         sendHtml(ex, Files.readString(Path.of("web", page)));
@@ -151,6 +158,50 @@ public class WebServer {
                 .replace("{{amountError}}", amountError)
                 .replace("{{notification}}", notification);
         sendHtml(ex, html);
+    }
+
+    // admin
+
+    private static void handleAdminAction(HttpExchange ex, Map<String, String> form) throws IOException {
+        // The clicked button sends <trigger>=<account number>, e.g. "Violation=ACC-1001".
+        for (String trigger : List.of("Verify", "Violation", "AdminAction", "Appeal")) {
+            Account account = accountService.findAccount(form.get(trigger));
+            if (account != null) {
+                String before = account.getStatus();
+                account.updateStatus(trigger);
+                auditLog.add(trigger + " on " + account.getAccountNumber() + ": " + before + " -> " + account.getStatus());
+            }
+        }
+        sendAdmin(ex);
+    }
+
+    private static void sendAdmin(HttpExchange ex) throws IOException {
+        String rows = "";
+        for (String number : ownerNames.keySet()) {
+            String status = accountService.findAccount(number).getStatus();
+            // Only the transitions allowed by the state diagram are enabled.
+            rows += "<tr id=\"row-" + number + "\"><td>" + number + "</td><td>" + ownerNames.get(number)
+                    + "</td><td class=\"status\">" + status + "</td><td>"
+                    + button("Verify", "Verify", number, status.equals("Unverified"))
+                    + button("Violation", "Suspend", number, status.equals("Verified"))
+                    + button("AdminAction", "Close", number, !status.equals("Closed"))
+                    + button("Appeal", "Appeal", number, status.equals("Suspended"))
+                    + "</td></tr>\n";
+        }
+
+        String log = "";
+        for (String entry : auditLog) {
+            log += "<li>" + entry + "</li>\n";
+        }
+
+        sendHtml(ex, Files.readString(Path.of("web", "admin.html"))
+                .replace("{{rows}}", rows)
+                .replace("{{auditLog}}", log));
+    }
+
+    private static String button(String trigger, String label, String number, boolean enabled) {
+        return "<button id=\"" + label.toLowerCase() + "-" + number + "\" name=\"" + trigger + "\" value=\"" + number + "\""
+                + (enabled ? "" : " disabled") + ">" + label + "</button> ";
     }
 
     // Turns "clientId=ACC-1001&role=Client" into a map
