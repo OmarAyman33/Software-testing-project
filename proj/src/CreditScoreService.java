@@ -9,22 +9,33 @@ public final class CreditScoreService {
     private static final double HIGH_VALUE_THRESHOLD = 500.0;
     private static final int MIN_SCORE_FOR_HIGH_VALUE = 600;
 
+    private static String lastMessage = "";
+
     private CreditScoreService() {}
 
+    public static String getLastMessage() {
+        return lastMessage;
+    }
+
     public static boolean approve(int creditScore, double amount, String accountStatus) {
+        lastMessage = "";
         if (!isOperational(accountStatus)) {
             return false;
         }
         if (creditScore < MIN_SCORE || creditScore > MAX_SCORE) {
             throw new IllegalArgumentException(INVALID_SCORE);
         }
+        if (!Double.isFinite(amount) || amount <= 0.0) {
+            return false;
+        }
         if (amount > HIGH_VALUE_THRESHOLD && creditScore < MIN_SCORE_FOR_HIGH_VALUE) {
+            lastMessage = HIGH_VALUE_DENIED;
             return false;
         }
         return true;
     }
 
     private static boolean isOperational(String accountStatus) {
-        return !"Closed".equals(accountStatus) && !"Suspended".equals(accountStatus);
+        return "Verified".equals(accountStatus);
     }
 }

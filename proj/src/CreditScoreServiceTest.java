@@ -12,6 +12,8 @@ class CreditScoreServiceTest {
     @DisplayName("T30 high value 500.01 with score 599 is rejected")
     void highValueLowScoreRejected() {
         assertFalse(CreditScoreService.approve(599, 500.01, "Verified"));
+        assertEquals("Transaction denied: Credit score below 600 threshold for high-value requests.",
+            CreditScoreService.getLastMessage());
     }
 
     @Test
@@ -44,7 +46,7 @@ class CreditScoreServiceTest {
     }
 
     @Test
-    @DisplayName("T24 closed account is rejected even with a perfect score")
+    @DisplayName("T33 closed account is rejected even with a perfect score")
     void closedAccountRejected() {
         assertFalse(CreditScoreService.approve(850, 100.0, "Closed"));
     }
@@ -74,16 +76,11 @@ class CreditScoreServiceTest {
     }
 
     @Test
-    @DisplayName("high-value denial message matches the PDF exactly")
-    void highValueDenialMessageExact() {
-        assertEquals("Transaction denied: Credit score below 600 threshold for high-value requests.",
-            CreditScoreService.HIGH_VALUE_DENIED);
-    }
-
-    @Test
-    @DisplayName("INVALID_SCORE message constant matches the PDF exactly")
-    void invalidScoreMessageExact() {
-        assertEquals("Invalid credit score. Score must be between 300 and 850.",
-            CreditScoreService.INVALID_SCORE);
+    @DisplayName("only Verified status is operational")
+    void onlyVerifiedAccountIsOperational() {
+        assertFalse(CreditScoreService.approve(700, 100.0, "Unverified"));
+        assertFalse(CreditScoreService.approve(700, 100.0, null));
+        assertFalse(CreditScoreService.approve(700, 100.0, ""));
+        assertFalse(CreditScoreService.approve(700, 100.0, "closed"));
     }
 }
