@@ -1,5 +1,6 @@
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import java.net.BindException;
 import java.time.Duration;
 
 import org.junit.jupiter.api.AfterEach;
@@ -29,7 +30,11 @@ public class UiTests {
 
     @BeforeAll
     public static void startServer() throws Exception {
-        WebServer.main(new String[0]);
+        try {
+            WebServer.main(new String[0]);
+        } catch (BindException e) {
+            // already started by integrationTesting
+        }
     }
 
     @BeforeEach
